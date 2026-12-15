@@ -1,0 +1,558 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>OM HAUS</title>
+
+<!-----------------💜💜💜 ビューポート 💜💜💜----------------->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="../css/reset.css" rel="stylesheet">
+<link href="../css/style.css" rel="stylesheet">
+<!-----------------💜💜💜 jQuery本体 💜💜💜----------------->
+<script src="../js/jquery-1.11.2.min.js"></script>
+
+<!-----------------💜💜💜 横流し 💜💜💜----------------->
+<script src="../js/slick-1.8.1/slick/slick.min.js"></script>
+<link href="../js/slick-1.8.1/slick/slick.css" rel="stylesheet">
+<link href="../js/slick-1.8.1/slick/slick-theme.css" rel="stylesheet">
+
+<!-----------------💜💜💜 ハンバーガー 💜💜💜----------------->
+<script src="../js/menu.js" defer></script>
+
+<!-----------------💜💜💜 フェードイン 💜💜💜----------------->
+<script src="../js/jquery.inview-master/jquery.inview.min.js"></script>
+
+<!-----------------💜💜💜 ready関数 💜💜💜----------------->
+<script>
+$(function(){
+  $('.aboutline').slick({
+    autoplay: true, // 自動でスクロール
+    autoplaySpeed: 0, // 自動再生のスライド切り替えまでの時間を設定
+    speed: 9000, // スライドが流れる速度を設定
+    cssEase: "linear", // スライドの流れ方を等速に設定
+    slidesToShow: 6, // 表示するスライドの数
+    swipe: false, // 操作による切り替えはさせない
+    arrows: false, // 矢印非表示
+    pauseOnFocus: false, // スライダーをフォーカスした時にスライドを停止させるか
+    pauseOnHover: false, // スライダーにマウスホバーした時にスライドを停止させるか
+    responsive: [
+      {
+        breakpoint: 770,
+        settings: {
+          slidesToShow: 3, // 画面幅750px以下でスライド3枚表示
+        }
+      }
+    ]
+  });
+});
+
+// スクロールして表示領域に入ったらclass付与
+$(function () {
+  $(".js-fadeUp").on("inview", function () {
+    $(this).addClass("is-inview");
+  });
+});
+
+</script>
+
+<script>
+$(function(){
+  $('.goodsslider').slick({
+    slidesToShow: 6, // 表示するスライドの数
+    swipe: true,
+    arrows: true, // 矢印非表示
+    responsive: [
+      {
+        breakpoint: 770,
+        settings: {
+          slidesToShow: 3, // 画面幅750px以下でスライド3枚表示
+        }
+      }
+    ]
+  });
+});
+
+$(function () {
+  $(".regular_3").slick({
+  autoplay:true,
+    infinite: true, // スライドのループを有効にするか
+    slidesToShow: 5, // 表示するスライド数を設定
+    slidesToScroll: 1 // スクロールするスライド数を設定
+  });
+});
+
+$(function () {
+const header = document.getElementById('header');
+
+let lastScroll = 0;
+
+window.addEventListener('scroll', () => {
+  const current = window.pageYOffset;
+
+  if (current > lastScroll && current > 80) {
+    header.classList.add('hide');
+  } else {
+    header.classList.remove('hide');
+  }
+
+  lastScroll = current;
+});
+});
+
+</script>
+
+<script>
+  async function searchAddress () {
+    const postalCode = document.getElementById("searchBox").value;
+    const url = 'https://zipcloud.ibsnet.co.jp/api/search?zipcode=' + postalCode;
+    const response = await fetch(url);
+    const data = await response.json();
+    if(!(data['results'])) {
+      document.getElementById( "check" ).innerHTML = '該当データなし';
+    } else {
+      const address = data['results'][0]['address1'] + data['results'][0]['address2'] + data['results'][0]['address3']
+      document.getElementById( "addressForm" ).value = address;
+    }
+  }
+
+  function inputCheck() {
+    const inputValue = document.getElementById( "searchBox" ).value;
+    if (!(inputValue.match(/^[0-9]+$/)) || !(inputValue.length === 7)) {
+      document.getElementById( "check" ).innerHTML = '半角数字7桁で入力してください！';
+    } else {
+      document.getElementById( "check" ).innerHTML = '';
+    }
+  }
+
+  function dummyPost () {
+    alert('送信はしないぜ')
+  }
+
+// チェックボックス 
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const checkboxes = document.querySelectorAll(
+    '.checkbox-list input[name="purpose"]'
+  );
+
+  const message = document.getElementById("message");
+
+  // チェック項目ごとのテンプレート
+  const templates = {
+    inquiry: `【お見積り・ご注文】
+
+・プリント箇所： (例 : 左胸＋バック)
+・プリント位置： (例 : 左胸=一般的な位置 / バック=リブ下200mm)
+・プリントサイズ： (例 : 左胸=W80mm / バック=範囲内最大サイズ)
+・インクカラー： (例 : 左胸=黄色と黒 / バック=黒)
+・ご希望の商品：
+・サイズ：
+・数量：
+・その他ご要望：`,
+
+    data: `【入稿データについて】
+
+・使用ソフト：
+・データ形式：
+・ご相談内容：`,
+
+    printing: `【制作について】
+
+・制作したいもの：
+・デザインのイメージ：
+・ご相談内容：`
+  };
+
+  function updateMessage() {
+    const selected = Array.from(checkboxes)
+      .filter(checkbox => checkbox.checked)
+      .map(checkbox => templates[checkbox.value]);
+
+    message.value = selected.join("\n\n");
+  }
+
+  checkboxes.forEach(checkbox => {
+    checkbox.addEventListener("change", updateMessage);
+  });
+
+});
+
+
+
+</script>
+
+<!-----------------💛💛💛 フォント 💛💛💛----------------->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Boldonse&family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
+
+
+</head>
+
+<body class="contact">
+
+<!-----------------💛💛💛 予約ボタン 💛💛💛----------------->
+<div class="reserve-button">
+    <a class="footer_animation" href="../contact/index.html">
+        <img src="../img/yoyaku.png" alt="お見積り・ご相談" width="210">
+    </a>
+</div>
+
+<!-----------------💛💛💛 予約ボタンSP 💛💛💛----------------->
+<div class="reserve-button-sp">
+    <a class="footer_animation" href="../contact/index.html">
+        <img src="../img/yoyaku.png" alt="お見積り・ご相談" width="210">
+    </a>
+</div>
+
+<!-----------------💛💛💛 ヘッダー 💛💛💛----------------->
+
+<!-- 固定ヘッダー -->
+<header class="site-header" id="header">
+    <div class="inner">
+        <h1><a href="../index.html"><img src="../img/logo_black.png" alt="オムハウス" width="200"></a></h1>
+        
+        <nav>
+            <ul>
+                <li class="gnavi__list">
+                    <a href="#" class="gnavi__trigger">
+                        <span class="menu-arrow">▼</span>
+                        SILKSCREEN
+                    </a>
+
+                    <ul class="dropdown__lists">
+                        <li><a href="../price/index.html">—　PRICE</a></li>
+                        <li><a href="../orderguide/index.html">—　ORDER GUIDE</a></li>
+                        <li><a href="../works/index.html">—　WORKS</a></li>
+                    </ul>
+                </li>
+                <li><a href="../onlinestore/index.html">ONLINE STORE</a></li>
+                <li><a href="../access/index.html">SHOP INFO</a></li>
+                <li>
+                    <div class="navcontact">
+                        <a href="../contact/index.html">CONTACT</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+        
+        <div id="navArea">
+            <nav>
+                <ul>
+                    <li><a href="../price/index.html">PRICE</a></li>
+                    <li><a href="../orderguide/index.html">ORDER GUIDE</a></li>
+                    <li><a href="../works/index.html">WORKS</a></li>
+                    <li><a href="../onlinestore/index.html">ONLINE STORE</a></li>
+                    <li><a href="../access/index.html">SHOP INFO</a></li>
+                    <li>
+                        <div class="navcontact">
+                            <a href="../contact/index.html">CONTACT</a>
+                        </div>
+                    </li>
+                </ul>
+                <div class="headersnsicon">
+                    <a href="https://lin.ee/OdKbkLJv"><img src="../img/line.png" alt="公式ライン"height="25"></a>
+                    <a href="https://www.instagram.com/omhaus.jp/"><img src="../img/Instagram.png" alt="公式インスタグラム"height="25"></a>
+                 </div>
+            </nav>
+
+            <a href="/cart" class="cart-icon-sp" aria-label="カート">
+                <img src="../img/cart.png" alt="">
+            </a>
+
+            <button class="toggle_btn" aria-label="メニュー" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <div id="mask"></div>
+        </div>
+
+        <div class="headersnsicon">
+            <a href="https://lin.ee/OdKbkLJv"><img src="../img/line.png" alt="公式ライン"height="25"></a>
+            <a href="https://www.instagram.com/omhaus.jp/"><img src="../img/Instagram.png" alt="公式インスタグラム"height="25"></a>
+            <a href="💛"><img src="../img/cart.png" alt="カート"height="25"></a>
+        </div>
+    </div>
+
+
+
+</header>
+
+<!-- ヒーロー -->
+<section class="hero">
+
+
+    
+</section>
+
+<!--コンテンツは1200px-->
+
+
+<!-----------------💛💛💛 内容 💛💛💛----------------->
+
+<section>
+<h2>CONTACT</h2>
+<h3>ー　ご相談・お見積もり　ー</h3>
+
+<a href="https://lin.ee/OdKbkLJv">
+<section class="line">
+  
+<img src="../img/line-color.png" alt="公式ライン"height="25">
+
+<p>公式LINEからもお問合せいただけます</p>
+
+</section>
+</a>
+
+<form
+  class="reservation-form"
+  action="https://formsubmit.co/受信先メールアドレス"
+  method="POST"
+  enctype="multipart/form-data"
+>
+<!-- thanks.html がS3に存在する場合はOK。なければ index.html などに変えても可 -->
+  <input type="hidden" name="_next" value="thanks.html">
+
+  <!-- スパム対策 -->
+  <input type="text" name="_honey" style="display:none">
+  <input type="hidden" name="_captcha" value="false">
+
+  <!-- お名前 -->
+  <div class="form-item">
+    <label for="name">
+      Name<br>
+      <span>お名前</span>
+    </label>
+    <input type="text" id="name" name="name"
+      placeholder="お名前を入力" required>
+  </div>
+
+  <!-- メールアドレス -->
+  <div class="form-item">
+    <label for="email">
+      Email<br>
+      <span>メールアドレス</span>
+    </label>
+    <input type="email" id="email" name="email"
+      placeholder="メールアドレスを入力" required>
+  </div>
+
+  <!-- 電話番号 -->
+  <div class="form-item">
+    <label for="tel">
+      Phone number<br>
+      <span>電話番号</span>
+    </label>
+    <input type="tel" id="tel" name="tel"
+      placeholder="電話番号を入力" required>
+  </div>
+
+  <!-- 配送先 -->
+  <div class="form-item">
+    <label for="address">
+      Shipping Adress<br>
+      <span>配送先</span>
+    </label>
+    <div class="address">
+      <span class="postalcode">
+        <input type="text" id="searchBox" placeholder="郵便番号(ﾊｲﾌﾝなし)" onkeyup="inputCheck ()">
+        <button type="button" onclick="searchAddress ()" class="btn">探す</button>
+      </span>
+
+        <div id="check" ></div>
+      <input type="text" id="addressForm" placeholder="住所">
+    </div>
+  </div>
+
+  <!-- 希望日時 -->
+  <div class="form-item">
+    <label>
+      Delivery Date<br>
+      <span>納品希望日</span>
+    </label>
+
+    <div class="date-list">
+
+      <div>
+        <input type="date" name="date1">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ご希望の内容 -->
+  <div class="form-item">
+    <label>
+      Inquiry<br>
+      <span>お問い合わせ内容<br></span>
+    </label>
+
+    <div class="checkbox-list">
+
+      <label>
+        <input type="radio" name="purpose" value="inquiry">
+        お見積り・ご注文
+      </label>
+
+      <label>
+        <input type="radio" name="purpose" value="data">
+        入稿データについて
+      </label>
+
+      <label>
+        <input type="radio" name="purpose" value="printing">
+        制作について
+      </label>
+
+      <label>
+        <input type="radio" name="purpose" value="other">
+        その他のお問合せ
+      </label>
+
+    <textarea
+      id="message"
+      name="message"
+      placeholder="【 ご相談内容をご入力ください 】" required>
+    </textarea>
+
+    </div>
+  </div>
+
+<!-- 添付ファイル -->
+<div class="form-item">
+  <label>
+    Attachment<br>
+    <span>データ添付</span>
+  </label>
+
+  <div class="file-upload">
+    <input
+      type="file"
+      name="attachment"
+      id="attachment"
+      accept=".jpg,.jpeg,.png,.pdf,.ai,.psd"
+    >
+    <p>※ 添付ファイルは合計10MBまで</p>
+  </div>
+</div>
+
+
+
+
+
+<div class="notes">
+    <div class="notesmidashi">
+      <img src="../img/Star.png" alt="ご予約の前に">
+        <div class="notesmidashi-text">
+          <h8>
+            NOTES
+          </h8>
+          <h9>
+              ー　ご予約の前に　ー
+          </h9>
+        </div>
+    </div>
+    <p>
+        お送りいただいた内容を確認後、<br>
+        担当者よりメールにてご連絡いたします。<br>
+        <br>
+        ご希望日時は、混雑状況により<br>
+        ご希望に添えない場合がございます。<br>
+        あらかじめご了承ください。<br>
+    </p>
+</div>
+
+<div class="privacy">
+    <input type="checkbox" name="agree_privacy" id="agree" value="" required="required" />
+    <a href="../privacy policy/index.html">プライバシーポリシー</a>
+    <label for="agree"> を確認し、同意しました。</label>
+
+</div>
+
+<div class="submit">
+
+<button  class="btn" type="submit">
+  <p>送信する</p>
+</button>
+
+</div>
+
+</form>
+
+
+
+
+
+</section>
+
+
+<!-----------------💛💛💛 フッター 💛💛💛----------------->
+
+<footer>
+
+<div class="footerlogo">
+    <a href="../index.html"><img src="../img/logo_pink.png" alt="オムハウス" width="200"></a>
+    
+</div>
+
+<nav>
+    <ul>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="../price/index.html">PRICE</a></div>
+            <span class="footerjp">料金案内</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="../orderguide/index.html">ORDER GUIDE</a></div>
+            <span class="footerjp">ご注文の流れ</span></div>
+        </li>        <li><div class="footerlist">
+            <div class="footerlink"><a href="../works/index.html">WORKS</a></div>
+            <span class="footerjp">制作実績</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="../onlinestore/index.html">ONLINE STORE</a></div>
+            <span class="footerjp">オンラインストア</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="../access/index.html">SHOP INFO</a></div>
+            <span class="footerjp">店舗案内</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="../contact/index.html">CONTACT</a></div>
+            <span class="footerjp">お見積り・ご相談</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="../privacy policy/index.html">PRIVACY POLICY</a></div>
+            <span class="footerjp">プライバシーポリシー</span></div>
+        </li>        
+    </ul>
+</nav>
+
+
+
+<div class="snsicon">
+    <a href="https://lin.ee/OdKbkLJv"><img src="../img/line.png" alt="公式ライン"height="25"></a>
+    <a href="https://www.instagram.com/omhaus.jp/"><img src="../img/Instagram.png" alt="公式インスタグラム"height="25"></a>
+</div>
+
+<div class="copyright">
+    <p>@2026 OM HAUS</p>
+</div>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>

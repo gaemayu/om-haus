@@ -1,0 +1,596 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>OM HAUS</title>
+
+<!-----------------💜💜💜 ビューポート 💜💜💜----------------->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="../css/reset.css" rel="stylesheet">
+<link href="../css/style.css" rel="stylesheet">
+<!-----------------💜💜💜 jQuery本体 💜💜💜----------------->
+<script src="../js/jquery-1.11.2.min.js"></script>
+
+<!-----------------💜💜💜 横流し 💜💜💜----------------->
+<script src="../js/slick-1.8.1/slick/slick.min.js"></script>
+<link href="../js/slick-1.8.1/slick/slick.css" rel="stylesheet">
+<link href="../js/slick-1.8.1/slick/slick-theme.css" rel="stylesheet">
+
+<!-----------------💜💜💜 ハンバーガー 💜💜💜----------------->
+<script src="../js/menu.js" defer></script>
+
+<!-----------------💜💜💜 フェードイン 💜💜💜----------------->
+<script src="../js/jquery.inview-master/jquery.inview.min.js"></script>
+
+<!-----------------💜💜💜 ready関数 💜💜💜----------------->
+<script>
+$(function(){
+  $('.aboutline').slick({
+    autoplay: true, // 自動でスクロール
+    autoplaySpeed: 0, // 自動再生のスライド切り替えまでの時間を設定
+    speed: 9000, // スライドが流れる速度を設定
+    cssEase: "linear", // スライドの流れ方を等速に設定
+    slidesToShow: 6, // 表示するスライドの数
+    swipe: false, // 操作による切り替えはさせない
+    arrows: false, // 矢印非表示
+    pauseOnFocus: false, // スライダーをフォーカスした時にスライドを停止させるか
+    pauseOnHover: false, // スライダーにマウスホバーした時にスライドを停止させるか
+    responsive: [
+      {
+        breakpoint: 770,
+        settings: {
+          slidesToShow: 3, // 画面幅750px以下でスライド3枚表示
+        }
+      }
+    ]
+  });
+});
+
+// スクロールして表示領域に入ったらclass付与
+$(function () {
+  $(".js-fadeUp").on("inview", function () {
+    $(this).addClass("is-inview");
+  });
+});
+
+</script>
+
+<script>
+$(function(){
+  $('.goodsslider').slick({
+    slidesToShow: 6, // 表示するスライドの数
+    swipe: true,
+    arrows: true, // 矢印非表示
+    responsive: [
+      {
+        breakpoint: 770,
+        settings: {
+          slidesToShow: 3, // 画面幅750px以下でスライド3枚表示
+        }
+      }
+    ]
+  });
+});
+
+$(function () {
+  $(".regular_3").slick({
+  autoplay:true,
+    infinite: true, // スライドのループを有効にするか
+    slidesToShow: 5, // 表示するスライド数を設定
+    slidesToScroll: 1 // スクロールするスライド数を設定
+  });
+});
+
+$(function () {
+const header = document.getElementById('header');
+
+let lastScroll = 0;
+
+window.addEventListener('scroll', () => {
+  const current = window.pageYOffset;
+
+  if (current > lastScroll && current > 80) {
+    header.classList.add('hide');
+  } else {
+    header.classList.remove('hide');
+  }
+
+  lastScroll = current;
+});
+});
+
+</script>
+
+<!-----------------💛💛💛 フォント 💛💛💛----------------->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Boldonse&family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
+
+
+</head>
+
+<body class="price">
+
+<!-----------------💛💛💛 予約ボタン 💛💛💛----------------->
+<div class="reserve-button">
+    <a class="footer_animation" href="../contact/index.html">
+        <img src="../img/yoyaku.png" alt="お見積り・ご相談" width="210">
+    </a>
+</div>
+
+<!-----------------💛💛💛 予約ボタンSP 💛💛💛----------------->
+<div class="reserve-button-sp">
+    <a class="footer_animation" href="../contact/index.html">
+        <img src="../img/yoyaku.png" alt="お見積り・ご相談" width="210">
+    </a>
+</div>
+
+<!-----------------💛💛💛 ヘッダー 💛💛💛----------------->
+
+<!-- 固定ヘッダー -->
+<header class="site-header" id="header">
+    <div class="inner">
+        <h1><a href="../index.html"><img src="../img/logo_black.png" alt="オムハウス" width="200"></a></h1>
+        
+        <nav>
+            <ul>
+                <li class="gnavi__list">
+                    <a href="#" class="gnavi__trigger">
+                        <span class="menu-arrow">▼</span>
+                        SILKSCREEN
+                    </a>
+
+                    <ul class="dropdown__lists">
+                        <li><a href="../price/index.html">—　PRICE</a></li>
+                        <li><a href="../orderguide/index.html">—　ORDER GUIDE</a></li>
+                        <li><a href="../works/index.html">—　WORKS</a></li>
+                    </ul>
+                </li>
+                <li><a href="../onlinestore/index.html">ONLINE STORE</a></li>
+                <li><a href="../access/index.html">SHOP INFO</a></li>
+                <li>
+                    <div class="navcontact">
+                        <a href="../contact/index.html">CONTACT</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+        
+        <div id="navArea">
+            <nav>
+                <ul>
+                    <li><a href="../price/index.html">PRICE</a></li>
+                    <li><a href="../orderguide/index.html">ORDER GUIDE</a></li>
+                    <li><a href="../works/index.html">WORKS</a></li>
+                    <li><a href="../onlinestore/index.html">ONLINE STORE</a></li>
+                    <li><a href="../access/index.html">SHOP INFO</a></li>
+                    <li>
+                        <div class="navcontact">
+                            <a href="../contact/index.html">CONTACT</a>
+                        </div>
+                    </li>
+                </ul>
+                <div class="headersnsicon">
+                    <a href="https://lin.ee/OdKbkLJv"><img src="../img/line.png" alt="公式ライン"height="25"></a>
+                    <a href="https://www.instagram.com/omhaus.jp/"><img src="../img/Instagram.png" alt="公式インスタグラム"height="25"></a>
+                 </div>
+            </nav>
+
+            <a href="/cart" class="cart-icon-sp" aria-label="カート">
+                <img src="../img/cart.png" alt="">
+            </a>
+
+            <button class="toggle_btn" aria-label="メニュー" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <div id="mask"></div>
+        </div>
+
+        <div class="headersnsicon">
+            <a href="https://lin.ee/OdKbkLJv"><img src="../img/line.png" alt="公式ライン"height="25"></a>
+            <a href="https://www.instagram.com/omhaus.jp/"><img src="../img/Instagram.png" alt="公式インスタグラム"height="25"></a>
+            <a href="💛"><img src="../img/cart.png" alt="カート"height="25"></a>
+        </div>
+    </div>
+
+
+
+</header>
+
+<!-- ヒーロー -->
+<section class="hero">
+
+
+    
+</section>
+
+
+<!--コンテンツは1200px-->
+
+
+<!-----------------💛💛💛 内容 💛💛💛----------------->
+
+
+<section class="priceabout">
+<h2>PRICE</h2>
+<h3>ー　料金案内　ー</h3>
+
+<div class="sikumi-text">
+    <h4>　料金の仕組み　</h4>
+    <p>
+        シルクスクリーンプリントの料金は、「製版代」「印刷代」「ボディ代」をもとに算出します。
+        <br>デザインの内容・サイズ・枚数などによって金額が異なりますので、詳しい料金についてはお気軽にお問い合わせください。    
+    </p>
+</div>
+
+
+<div class="sikumi">
+    <div class="sikumi-inner">
+        <div class="sikumi-midasi">
+            <h1>
+               01 
+            </h1>  
+            <h2>
+                SCREEN
+            </h2>
+        </div>
+        <h3>
+            製版代
+        </h3>
+        <p>
+            デザインをプリントするための版を作る費用
+        </p>
+    </div>
+
+    <div class="price-plus"></div>
+    <div class="sikumi-inner">
+        <div class="sikumi-midasi">
+            <h1>
+                02
+            </h1>
+            <h2>
+                PRINT
+            </h2>
+        </div>
+        <h3>
+            印刷代
+        </h3>
+        <p>
+            色数・プリント箇所・サイズなどによる費用
+        </p>
+    </div>
+
+    <div class="price-plus"></div>
+    <div class="sikumi-inner">
+        <div class="sikumi-midasi">
+            <h1>
+                03
+            </h1>
+            <h2>
+                BODY
+            </h2>
+        </div>
+        <h3>
+            ボディ代
+        </h3>
+        <p>
+            Tシャツなど、プリントするアイテムの費用
+        </p>
+    </div>
+</div>
+
+</section>
+
+<section class="pricedetail">
+
+<!---------- 01 ---------->
+    <div class="pricedetail-midasi">
+        <h1>
+            01
+        </h1>
+        <h2>
+            SCREEN
+        </h2>
+        <h3>
+            ー 製版代 ー
+        </h3>
+    </div>
+    <div class="pricedetail-inner">
+        <div class="pricedetail-hyou">
+            <p>
+                デザインをプリントするための版を作る費用です。
+                <br>1版につき 2,500円、追加生産のご注文の場合は半額になります。     
+            </p>
+            <table class="price-table">
+                <tr>
+                    <th>1版<span class="small">（デザイン・1色）</span></th>
+                    <td>¥2,500</td>
+                </tr>
+                <tr>
+                    <th>追加生産<span class="small">（同じ版での再プリント）</span></th>
+                    <td>¥1,250</td>
+                </tr>
+            </table>
+            <p>
+                ※デザインのサイズや内容により価格が変動する場合があります。
+            </p>
+        </div>
+        <div class="pricedetail-example">
+            <p>
+                例）2色デザインの場合
+            </p>
+            <img src="../img/ex-1.png" alt="2色デザインの場合">
+            <p>
+                <span class="large">＝ 版代 ¥5,000</span> <span class="small">(追加生産時 ¥2,500) </span>
+            </p>
+        </div>
+    </div>
+
+
+<!---------- 02 ---------->
+
+    <div class="pricedetail-midasi">
+        <h1>
+            02
+        </h1>
+        <h2>
+            PRINT
+        </h2>
+        <h3>
+            ー 印刷代 ー
+        </h3>
+    </div>
+    <div class="pricedetail-inner">
+        <div class="pricedetail-hyou">
+            <p>
+                プリントの色数・個所数・枚数などによって料金が変わります。
+                <br>下記は1箇所あたりの目安です。
+            </p>
+            <table class="price-table">
+                <tr>
+                    <th>1色・1箇所</th>
+                    <td>¥500 / 1枚</td>
+                </tr>
+                <tr>
+                    <th>2色・2箇所</th>
+                    <td>¥800 / 1枚</td>
+                </tr>
+                <tr>
+                    <th>3色以上</th>
+                    <td>別途お見積り</td>
+                </tr>                
+            </table>
+            <p>
+                ※プリントサイズ・枚数・インクの種類により価格が変動します。
+            </p>
+        </div>
+        <div class="pricedetail-example">
+            <p>
+                例）フロント1色 + バック1色 の場合
+            </p>
+            <div class="print-ex">
+                <img src="../img/ex-2-1.png" alt="フロント1色 + バック1色 の場合">
+                <p>
+                    <span class="large">＝</span>
+                </p>  
+                <p>
+                    <span class="medium">プリント代</span>
+                    <br><span class="large">¥1,000</span> <span class="small">/1枚</span>
+                </p>     
+            </div>
+            <p>
+                例）フロント1色 + バック2色 の場合
+            </p>
+            <div class="print-ex">
+                <img src="../img/ex-2-2.png" alt="フロント1色 + バック2色 の場合">
+                    <p>
+                        <span class="large">＝</span>
+                    </p>  
+                    <p>
+                        <span class="medium">プリント代</span>
+                        <br><span class="large">¥1,300</span> <span class="small">/1枚</span>
+                    </p>     
+                
+            </div>       
+        </div>
+    </div>
+
+
+<!---------- 03 ---------->
+
+    <div class="pricedetail-midasi">
+        <h1>
+            03
+        </h1>
+        <h2>
+            BODY
+        </h2>
+        <h3>
+            ー ボディ代 ー
+        </h3>
+    </div>
+    <div class="bodytext">
+        <p>
+            プリントするアイテムの費用です。
+            <br>Tシャツやスウェット、トートバッグなど各種取り扱っておりますのでお問合せください。
+        </p>
+    </div>
+    <div class="pricedetail-inner2">
+        <div class="body">
+            <img src="../img/tshirt.png" alt="Tシャツ">
+            <p>Tシャツ</p>
+        </div>
+        <div class="body">
+            <img src="../img/sweat.png" alt="スウェット">
+            <p>
+                スウェット
+            </p>
+        </div>
+        <div class="body">
+            <img src="../img/hoodie.png" alt="フーディー">
+            <p>
+                フーディー
+            </p>
+        </div>        
+        <div class="body">
+            <img src="../img/pants.png" alt="スウェットパンツ">
+            <p>
+                スウェットパンツ
+            </p>
+        </div>
+        <div class="body">
+            <img src="../img/tote.png" alt="トートバッグ">
+            <p>
+                トートバッグ
+            </p>
+        </div>
+        <div class="etc">
+            <p>etc.</p>
+        </div>
+
+    </div>
+
+
+
+
+
+</section>
+
+
+
+<!---------- NOTE ---------->
+<div class="notes">
+    <div class="notesmidashi">
+      <img src="../img/Star.png" alt="ご予約の前に">
+        <div class="notesmidashi-text">
+          <h8>
+            NOTES
+          </h8>
+          <h9>
+              ー　料金についての注意事項　ー
+          </h9>
+        </div>
+    </div>
+    <ul>
+        <li>
+            デザインのサイズ・色数・プリント個所数により料金が変わります。
+        </li>
+        <li>
+            3色以上、特殊なインクや大きなプリントは個別にご相談ください。
+        </li> 
+        <li>
+            ボディの持ち込みも可能です。事前にご相談ください。
+        </li>
+        <li>
+            正式な料金は内容を確認のうえお見積りいたします。
+        </li>        
+    </ul>
+</div>
+
+
+
+
+<!---------- GET A QUOTE ---------->
+
+<section class="getaquote">
+
+    <div class="getaquote-midasi">
+        <div class="quote-arrows">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <h7>GET A QUOTE</h7>
+
+        <div class="quote-arrows left">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <p>
+        ご希望のプリント内容に合わせてお見積りいたします。
+    </p>
+
+    <div class="btn-green">
+        <a href="../contact/index.html">
+            <p>お見積り・ご相談はこちら</p>  
+        </a>
+    </div>
+
+</section>
+
+
+<!-----------------💛💛💛 フッター 💛💛💛----------------->
+
+<footer>
+
+<div class="footerlogo">
+    <a href="../index.html"><img src="../img/logo_pink.png" alt="オムハウス" width="200"></a>
+    
+</div>
+
+<nav>
+    <ul>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="../price/index.html">PRICE</a></div>
+            <span class="footerjp">料金案内</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="../orderguide/index.html">ORDER GUIDE</a></div>
+            <span class="footerjp">ご注文の流れ</span></div>
+        </li>        <li><div class="footerlist">
+            <div class="footerlink"><a href="../works/index.html">WORKS</a></div>
+            <span class="footerjp">制作実績</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="../onlinestore/index.html">ONLINE STORE</a></div>
+            <span class="footerjp">オンラインストア</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="../access/index.html">SHOP INFO</a></div>
+            <span class="footerjp">店舗案内</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="../contact/index.html">CONTACT</a></div>
+            <span class="footerjp">お見積り・ご相談</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="../privacy policy/index.html">PRIVACY POLICY</a></div>
+            <span class="footerjp">プライバシーポリシー</span></div>
+        </li>        
+    </ul>
+</nav>
+
+
+
+<div class="snsicon">
+    <a href="https://lin.ee/OdKbkLJv"><img src="../img/line.png" alt="公式ライン"height="25"></a>
+    <a href="https://www.instagram.com/omhaus.jp/"><img src="../img/Instagram.png" alt="公式インスタグラム"height="25"></a>
+</div>
+
+<div class="copyright">
+    <p>@2026 OM HAUS</p>
+</div>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>

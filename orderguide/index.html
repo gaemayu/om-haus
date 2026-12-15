@@ -1,0 +1,628 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>OM HAUS</title>
+
+<!-----------------💜💜💜 ビューポート 💜💜💜----------------->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="../css/reset.css" rel="stylesheet">
+<link href="../css/style.css" rel="stylesheet">
+<!-----------------💜💜💜 jQuery本体 💜💜💜----------------->
+<script src="../js/jquery-1.11.2.min.js"></script>
+
+<!-----------------💜💜💜 横流し 💜💜💜----------------->
+<script src="../js/slick-1.8.1/slick/slick.min.js"></script>
+<link href="../js/slick-1.8.1/slick/slick.css" rel="stylesheet">
+<link href="../js/slick-1.8.1/slick/slick-theme.css" rel="stylesheet">
+
+<!-----------------💜💜💜 ハンバーガー 💜💜💜----------------->
+<script src="../js/menu.js" defer></script>
+
+<!-----------------💜💜💜 フェードイン 💜💜💜----------------->
+<script src="../js/jquery.inview-master/jquery.inview.min.js"></script>
+
+<!-----------------💜💜💜 ready関数 💜💜💜----------------->
+<script>
+$(function(){
+  $('.aboutline').slick({
+    autoplay: true, // 自動でスクロール
+    autoplaySpeed: 0, // 自動再生のスライド切り替えまでの時間を設定
+    speed: 9000, // スライドが流れる速度を設定
+    cssEase: "linear", // スライドの流れ方を等速に設定
+    slidesToShow: 6, // 表示するスライドの数
+    swipe: false, // 操作による切り替えはさせない
+    arrows: false, // 矢印非表示
+    pauseOnFocus: false, // スライダーをフォーカスした時にスライドを停止させるか
+    pauseOnHover: false, // スライダーにマウスホバーした時にスライドを停止させるか
+    responsive: [
+      {
+        breakpoint: 770,
+        settings: {
+          slidesToShow: 3, // 画面幅750px以下でスライド3枚表示
+        }
+      }
+    ]
+  });
+});
+
+// スクロールして表示領域に入ったらclass付与
+$(function () {
+  $(".js-fadeUp").on("inview", function () {
+    $(this).addClass("is-inview");
+  });
+});
+
+</script>
+
+<script>
+$(function(){
+  $('.goodsslider').slick({
+    slidesToShow: 6, // 表示するスライドの数
+    swipe: true,
+    arrows: true, // 矢印非表示
+    responsive: [
+      {
+        breakpoint: 770,
+        settings: {
+          slidesToShow: 3, // 画面幅750px以下でスライド3枚表示
+        }
+      }
+    ]
+  });
+});
+
+$(function () {
+  $(".regular_3").slick({
+  autoplay:true,
+    infinite: true, // スライドのループを有効にするか
+    slidesToShow: 5, // 表示するスライド数を設定
+    slidesToScroll: 1 // スクロールするスライド数を設定
+  });
+});
+
+$(function () {
+const header = document.getElementById('header');
+
+let lastScroll = 0;
+
+window.addEventListener('scroll', () => {
+  const current = window.pageYOffset;
+
+  if (current > lastScroll && current > 80) {
+    header.classList.add('hide');
+  } else {
+    header.classList.remove('hide');
+  }
+
+  lastScroll = current;
+});
+});
+
+</script>
+
+<!-----------------💛💛💛 フォント 💛💛💛----------------->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Boldonse&family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
+
+
+</head>
+
+<body class="orderguide">
+
+<!-----------------💛💛💛 予約ボタン 💛💛💛----------------->
+<div class="reserve-button">
+    <a class="footer_animation" href="../contact/index.html">
+        <img src="../img/yoyaku.png" alt="お見積り・ご相談" width="210">
+    </a>
+</div>
+
+<!-----------------💛💛💛 予約ボタンSP 💛💛💛----------------->
+<div class="reserve-button-sp">
+    <a class="footer_animation" href="../contact/index.html">
+        <img src="../img/yoyaku.png" alt="お見積り・ご相談" width="210">
+    </a>
+</div>
+
+<!-----------------💛💛💛 ヘッダー 💛💛💛----------------->
+
+<!-- 固定ヘッダー -->
+<header class="site-header" id="header">
+    <div class="inner">
+        <h1><a href="../index.html"><img src="../img/logo_black.png" alt="オムハウス" width="200"></a></h1>
+        
+        <nav>
+            <ul>
+                <li class="gnavi__list">
+                    <a href="#" class="gnavi__trigger">
+                        <span class="menu-arrow">▼</span>
+                        SILKSCREEN
+                    </a>
+
+                    <ul class="dropdown__lists">
+                        <li><a href="../price/index.html">—　PRICE</a></li>
+                        <li><a href="../orderguide/index.html">—　ORDER GUIDE</a></li>
+                        <li><a href="../works/index.html">—　WORKS</a></li>
+                    </ul>
+                </li>
+                <li><a href="../onlinestore/index.html">ONLINE STORE</a></li>
+                <li><a href="../access/index.html">SHOP INFO</a></li>
+                <li>
+                    <div class="navcontact">
+                        <a href="../contact/index.html">CONTACT</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+        
+        <div id="navArea">
+            <nav>
+                <ul>
+                    <li><a href="../price/index.html">PRICE</a></li>
+                    <li><a href="../orderguide/index.html">ORDER GUIDE</a></li>
+                    <li><a href="../works/index.html">WORKS</a></li>
+                    <li><a href="../onlinestore/index.html">ONLINE STORE</a></li>
+                    <li><a href="../access/index.html">SHOP INFO</a></li>
+                    <li>
+                        <div class="navcontact">
+                            <a href="../contact/index.html">CONTACT</a>
+                        </div>
+                    </li>
+                </ul>
+                <div class="headersnsicon">
+                    <a href="https://lin.ee/OdKbkLJv"><img src="../img/line.png" alt="公式ライン"height="25"></a>
+                    <a href="https://www.instagram.com/omhaus.jp/"><img src="../img/Instagram.png" alt="公式インスタグラム"height="25"></a>
+                 </div>
+            </nav>
+
+            <a href="/cart" class="cart-icon-sp" aria-label="カート">
+                <img src="../img/cart.png" alt="">
+            </a>
+
+            <button class="toggle_btn" aria-label="メニュー" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <div id="mask"></div>
+        </div>
+
+        <div class="headersnsicon">
+            <a href="https://lin.ee/OdKbkLJv"><img src="../img/line.png" alt="公式ライン"height="25"></a>
+            <a href="https://www.instagram.com/omhaus.jp/"><img src="../img/Instagram.png" alt="公式インスタグラム"height="25"></a>
+            <a href="💛"><img src="../img/cart.png" alt="カート"height="25"></a>
+        </div>
+    </div>
+
+
+
+</header>
+
+<!-- ヒーロー -->
+<section class="hero">
+
+
+    
+</section>
+
+
+<!--コンテンツは1200px-->
+
+
+<!-----------------💛💛💛 内容 💛💛💛----------------->
+
+<section>
+<h2>ORDER GUIDE</h2>
+<h3>ー　ご注文方法　ー</h3>
+</section>
+
+<!----------- ご注文の流れ ------------>
+
+<section class="orderflowall">
+
+<div class="orderguide-title">
+    <h4>
+        ORDER FLOW
+    </h4>
+    <div class="titlejp">
+        <p>発注からお届けまで</p>
+    </div>
+</div>
+
+<div class="orderflow">
+    <div class="orderflow-card">
+        <p><span class="number">01</span></p>
+        <img src="../img/contact-halfblack.png" alt="お問合せ・ご相談">
+        <div class="flowtext">
+            <span class="floweng"><p>INQUIRY</p></span>
+            <span class="flowjp"><p>お問合せ・ご相談</p></span>
+        </div>
+    </div>
+
+    <div class="orderflow-arrows"></div>
+
+    <div class="orderflow-card">
+        <p><span class="number">02</span></p>
+        <img src="../img/contact-halfblack.png" alt="お問合せ・ご相談">
+        <div class="flowtext">
+            <span class="floweng"><p>QUOTATION</p></span>
+            <span class="flowjp"><p>お見積り</p></span>
+        </div>
+    </div>
+
+    <div class="orderflow-arrows"></div>
+
+    <div class="orderflow-card">
+        <p><span class="number">03</span></p>
+        <img src="../img/invoice-halfblack.png" alt="お問合せ・ご相談">
+        <div class="flowtext">
+            <span class="floweng"><p>PAYMENT</p></span>
+            <span class="flowjp"><p>ご入金</p></span>
+        </div>
+    </div>
+
+    <div class="orderflow-arrows"></div>
+
+    <div class="orderflow-card">
+        <p><span class="number">04</span></p>
+        <img src="../img/printing-halfblack.png" alt="お問合せ・ご相談">
+        <div class="flowtext">
+            <span class="floweng"><p>PRINTING</p></span>
+            <span class="flowjp"><p>制作</p></span>
+        </div>
+    </div>
+
+    <div class="orderflow-arrows"></div>
+
+    <div class="orderflow-card">
+        <p><span class="number">05</span></p>
+        <img src="../img/tshirtsinbox-halfblack.png" alt="お問合せ・ご相談">
+        <div class="flowtext">
+            <span class="floweng"><p>DELIVERY</p></span>
+            <span class="flowjp"><p>納品</p></span>    
+        </div>
+</div>
+
+</div>
+
+
+</section>
+
+
+
+<!----------- 注文内容 ------------>
+
+<section class="orderdetails">
+
+    <div class="orderdetails-img">
+        <img src="../img/orderdetails.png" alt="Tシャツ">
+    </div>
+
+    <div class="orderdetals-inner">
+
+        <div class="orderdetails-title">
+            <div class="orderguide-title">
+                <h4>ORDER DETAILS</h4>
+                <div class="titlejp">
+                    <p>ご入稿内容</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="orderdetals-soto">
+
+            <!-- 左側 -->
+            <div class="orderdetals-naka left">
+
+                <div class="order-item">
+                    <div class="order-icon">
+                        <img src="../img/icon_item.png" alt="">
+                    </div>
+                    <h3>ITEM</h3>
+                    <p>印刷するアイテム<br><span class="small">（Tシャツ・トートバッグなど）</span></p>
+                </div>
+
+                <div class="order-item">
+                    <div class="order-icon">
+                        <img src="../img/icon_quantity.png" alt="">
+                    </div>
+                    <h3>QUANTITY</h3>
+                    <p>希望枚数</p>
+                </div>
+
+                <div class="order-item">
+                    <div class="order-icon">
+                        <img src="../img/icon_design.png" alt="">
+                    </div>
+                    <h3>DESIGN</h3>
+                    <p>印刷するデザインデータ
+                        <br><span class="small">（入稿データについては下記をご覧ください）</span></p>
+                </div>
+
+            </div>
+
+            <!-- 中央の縦線 -->
+            <div class="orderdetals-icon-line"></div>
+
+            <!-- 右側 -->
+            <div class="orderdetals-naka right">
+
+                <div class="order-item">
+                    <div class="order-icon">
+                        <img src="../img/icon_color.png" alt="">
+                    </div>
+                    <h3>COLOR</h3>
+                    <p>インクのカラー・色数</p>
+                </div>
+
+                <div class="order-item">
+                    <div class="order-icon">
+                        <img src="../img/icon_size.png" alt="">
+                    </div>
+                    <h3>SIZE</h3>
+                    <p>印刷サイズ</p>
+                </div>
+
+                <div class="order-item">
+                    <div class="order-icon">
+                        <img src="../img/icon_date.png" alt="">
+                    </div>
+                    <h3>DATE</h3>
+                    <p>希望納期</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!----------- デザインデータ ------------>
+
+<section>
+
+<div class="orderguide-title">
+    <h4>
+        DESIGN DATA
+    </h4>
+    <div class="titlejp">
+        <p>データ入稿について</p>
+    </div>
+</div>
+
+<div class="datasoto">
+    <div class="data-inner">
+        <div class="data-title">
+            <div class="orderflow-arrows-green"></div>
+            <h4> 対応ファイル形式</h4>
+        </div>
+        <div class="filesoto">
+            <div class="filenaka">
+                <img src="../img/illustrator.png" alt="イラストレーター">
+                <p>Illustrator</p>
+            </div>
+
+            <div class="filenaka">
+                <img src="../img/photoshop.png" alt="フォトショップ">
+                <p>Photoshop</p>
+            </div>            
+
+            <div class="filenaka">
+                <img src="../img/pdf.png" alt="ピーディーエフ">
+                <p>PDF</p>
+            </div>
+
+            <div class="filenaka">
+                <img src="../img/photo.png" alt="ピング・ジェイペグなどの画像データ">
+                <p>PNG/JPG</p>
+            </div>   
+
+        </div>
+        
+        <p>その他のデータについてはお問い合わせください。
+            <br>できる限りご対応させていただきます。
+        </p>
+    </div>
+
+    <div class="orderdetals-icon-line"></div>
+
+    <div class="data-inner">
+        <div class="data-title">
+            <div class="orderflow-arrows-green"></div>
+            <h4> 推奨データ</h4>
+        </div>
+        
+        <ul>
+            <li>
+                Illustrator (アウトライン化済みのデータ)
+            </li>
+            <li>
+                解像度300dpi以上 (画像データの場合)
+            </li> 
+            <li>
+                カラーモード:CMYKまたはグレースケール
+            </li>
+            <li>
+                実寸サイズでの作成
+            </li>        
+        </ul>
+        
+    </div>
+
+    <div class="orderdetals-icon-line"></div>
+
+    <div class="data-inner">
+        <div class="data-title">
+            <div class="orderflow-arrows-green"></div>
+            <h4> データの送付方法</h4>
+        </div>
+
+        <div class="data-souhu">
+            <img src="../img/mail.png" alt="メール">
+
+            <div class="data-souhu-text">
+                <p>
+                    お問合せフォームまたは
+                    <br>公式LINEにてお送りください。
+                </p>  
+
+            </div>         
+
+        </div>
+
+        <div class="btn">
+            <a href="../contact/index.html">
+                <p>お問合せフォーム</p>  
+            </a>
+        </div>         
+
+    </div>
+
+
+</div>
+
+
+
+</section>
+
+
+
+<!---------- NOTE ---------->
+<div class="notes">
+    <div class="notesmidashi">
+      <img src="../img/Star.png" alt="ご予約の前に">
+        <div class="notesmidashi-text">
+          <h8>
+            NOTES
+          </h8>
+          <h9>
+              ー　ご注文における注意事項　ー
+          </h9>
+        </div>
+    </div>
+    <ul>
+        <li>
+            印刷できる素材は、コットンなどの布製品が中心です。それ以外はお問合せください。
+        </li>
+        <li>
+            インクの特性上、色味や風合いが見本と異なる場合があります。
+        </li> 
+        <li>
+            通常の製作期間は、データ確定後 約7～14営業日です。（ご注文内内容により変動します）
+        </li>
+        <li>
+            ご注文後のキャンセル・内容変更は、原則お受けできませんので予めご了承ください。
+        </li>        
+    </ul>
+</div>
+
+
+
+
+<!---------- GET A QUOTE ---------->
+
+<section class="getaquote">
+
+    <div class="getaquote-midasi">
+        <div class="quote-arrows">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <h7>GET A QUOTE</h7>
+
+        <div class="quote-arrows left">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <p>
+        ご注文・お見積もり・ご相談はお気軽にお問い合わせください。
+    </p>
+
+    <div class="btn-green">
+        <a href="../contact/index.html">
+            <p>お見積り・ご相談はこちら</p>  
+        </a>
+    </div>
+
+</section>
+
+
+
+<!-----------------💛💛💛 フッター 💛💛💛----------------->
+
+<footer>
+
+<div class="footerlogo">
+    <a href="../index.html"><img src="../img/logo_pink.png" alt="オムハウス" width="200"></a>
+    
+</div>
+
+<nav>
+    <ul>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="../price/index.html">PRICE</a></div>
+            <span class="footerjp">料金案内</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="../orderguide/index.html">ORDER GUIDE</a></div>
+            <span class="footerjp">ご注文の流れ</span></div>
+        </li>        <li><div class="footerlist">
+            <div class="footerlink"><a href="../works/index.html">WORKS</a></div>
+            <span class="footerjp">制作実績</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="../onlinestore/index.html">ONLINE STORE</a></div>
+            <span class="footerjp">オンラインストア</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="../access/index.html">SHOP INFO</a></div>
+            <span class="footerjp">店舗案内</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="../contact/index.html">CONTACT</a></div>
+            <span class="footerjp">お見積り・ご相談</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="../privacy policy/index.html">PRIVACY POLICY</a></div>
+            <span class="footerjp">プライバシーポリシー</span></div>
+        </li>        
+    </ul>
+</nav>
+
+
+
+<div class="snsicon">
+    <a href="https://lin.ee/OdKbkLJv"><img src="../img/line.png" alt="公式ライン"height="25"></a>
+    <a href="https://www.instagram.com/omhaus.jp/"><img src="../img/Instagram.png" alt="公式インスタグラム"height="25"></a>
+</div>
+
+<div class="copyright">
+    <p>@2026 OM HAUS</p>
+</div>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>

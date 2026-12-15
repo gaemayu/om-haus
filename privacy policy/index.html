@@ -1,0 +1,605 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>OM HAUS</title>
+
+<!-----------------💜💜💜 ビューポート 💜💜💜----------------->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="../css/reset.css" rel="stylesheet">
+<link href="../css/style.css" rel="stylesheet">
+<!-----------------💜💜💜 jQuery本体 💜💜💜----------------->
+<script src="../js/jquery-1.11.2.min.js"></script>
+
+<!-----------------💜💜💜 横流し 💜💜💜----------------->
+<script src="../js/slick-1.8.1/slick/slick.min.js"></script>
+<link href="../js/slick-1.8.1/slick/slick.css" rel="stylesheet">
+<link href="../js/slick-1.8.1/slick/slick-theme.css" rel="stylesheet">
+
+<!-----------------💜💜💜 ハンバーガー 💜💜💜----------------->
+<script src="../js/menu.js" defer></script>
+
+<!-----------------💜💜💜 フェードイン 💜💜💜----------------->
+<script src="../js/jquery.inview-master/jquery.inview.min.js"></script>
+
+<!-----------------💜💜💜 ready関数 💜💜💜----------------->
+<script>
+$(function(){
+  $('.aboutline').slick({
+    autoplay: true, // 自動でスクロール
+    autoplaySpeed: 0, // 自動再生のスライド切り替えまでの時間を設定
+    speed: 9000, // スライドが流れる速度を設定
+    cssEase: "linear", // スライドの流れ方を等速に設定
+    slidesToShow: 6, // 表示するスライドの数
+    swipe: false, // 操作による切り替えはさせない
+    arrows: false, // 矢印非表示
+    pauseOnFocus: false, // スライダーをフォーカスした時にスライドを停止させるか
+    pauseOnHover: false, // スライダーにマウスホバーした時にスライドを停止させるか
+    responsive: [
+      {
+        breakpoint: 770,
+        settings: {
+          slidesToShow: 3, // 画面幅750px以下でスライド3枚表示
+        }
+      }
+    ]
+  });
+});
+
+// スクロールして表示領域に入ったらclass付与
+$(function () {
+  $(".js-fadeUp").on("inview", function () {
+    $(this).addClass("is-inview");
+  });
+});
+
+</script>
+
+<script>
+$(function(){
+  $('.goodsslider').slick({
+    slidesToShow: 6, // 表示するスライドの数
+    swipe: true,
+    arrows: true, // 矢印非表示
+    responsive: [
+      {
+        breakpoint: 770,
+        settings: {
+          slidesToShow: 3, // 画面幅750px以下でスライド3枚表示
+        }
+      }
+    ]
+  });
+});
+
+$(function () {
+  $(".regular_3").slick({
+  autoplay:true,
+    infinite: true, // スライドのループを有効にするか
+    slidesToShow: 5, // 表示するスライド数を設定
+    slidesToScroll: 1 // スクロールするスライド数を設定
+  });
+});
+
+$(function () {
+const header = document.getElementById('header');
+
+let lastScroll = 0;
+
+window.addEventListener('scroll', () => {
+  const current = window.pageYOffset;
+
+  if (current > lastScroll && current > 80) {
+    header.classList.add('hide');
+  } else {
+    header.classList.remove('hide');
+  }
+
+  lastScroll = current;
+});
+});
+
+$(function () {
+  // 動きを減らす設定のときは、jQuery の動きを止める
+  $.fx.off = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  //.accordion_oneの中の.accordion_headerがクリックされたら
+  $('.accordion_one .accordion_header').click(function () {
+    //クリックされた.accordion_oneの中の.accordion_headerに隣接する.accordion_innerが開いたり閉じたりする。
+    $(this).next('.accordion_inner').slideToggle();
+    //開いているかどうか（aria-expanded）を切り替える
+    $(this).attr('aria-expanded', $(this).attr('aria-expanded') === 'true' ? 'false' : 'true');
+    //クリックされた.accordion_header以外の.accordion_headerに隣接する.accordion_innerを閉じる
+    $('.accordion_one .accordion_header').not(this).next('.accordion_inner').slideUp();
+    $('.accordion_one .accordion_header').not(this).attr('aria-expanded', 'false');
+  });
+});
+
+</script>
+
+<!-----------------💛💛💛 フォント 💛💛💛----------------->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Boldonse&family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
+
+
+</head>
+
+<body class="privacy">
+<!-----------------💛💛💛 予約ボタン 💛💛💛----------------->
+<div class="reserve-button">
+    <a class="footer_animation" href="../contact/index.html">
+        <img src="../img/yoyaku.png" alt="お見積り・ご相談" width="210">
+    </a>
+</div>
+
+<!-----------------💛💛💛 予約ボタンSP 💛💛💛----------------->
+<div class="reserve-button-sp">
+    <a class="footer_animation" href="../contact/index.html">
+        <img src="../img/yoyaku.png" alt="お見積り・ご相談" width="210">
+    </a>
+</div>
+
+<!-----------------💛💛💛 ヘッダー 💛💛💛----------------->
+
+<!-- 固定ヘッダー -->
+<header class="site-header" id="header">
+    <div class="inner">
+        <h1><a href="../index.html"><img src="../img/logo_black.png" alt="オムハウス" width="200"></a></h1>
+        
+        <nav>
+            <ul>
+                <li class="gnavi__list">
+                    <a href="#" class="gnavi__trigger">
+                        <span class="menu-arrow">▼</span>
+                        SILKSCREEN
+                    </a>
+
+                    <ul class="dropdown__lists">
+                        <li><a href="../price/index.html">—　PRICE</a></li>
+                        <li><a href="../orderguide/index.html">—　ORDER GUIDE</a></li>
+                        <li><a href="../works/index.html">—　WORKS</a></li>
+                    </ul>
+                </li>
+                <li><a href="../onlinestore/index.html">ONLINE STORE</a></li>
+                <li><a href="../access/index.html">SHOP INFO</a></li>
+                <li>
+                    <div class="navcontact">
+                        <a href="../contact/index.html">CONTACT</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+        
+        <div id="navArea">
+            <nav>
+                <ul>
+                    <li><a href="../price/index.html">PRICE</a></li>
+                    <li><a href="../orderguide/index.html">ORDER GUIDE</a></li>
+                    <li><a href="../works/index.html">WORKS</a></li>
+                    <li><a href="../onlinestore/index.html">ONLINE STORE</a></li>
+                    <li><a href="../access/index.html">SHOP INFO</a></li>
+                    <li>
+                        <div class="navcontact">
+                            <a href="../contact/index.html">CONTACT</a>
+                        </div>
+                    </li>
+                </ul>
+                <div class="headersnsicon">
+                    <a href="https://lin.ee/OdKbkLJv"><img src="../img/line.png" alt="公式ライン"height="25"></a>
+                    <a href="https://www.instagram.com/omhaus.jp/"><img src="../img/Instagram.png" alt="公式インスタグラム"height="25"></a>
+                 </div>
+            </nav>
+
+            <a href="/cart" class="cart-icon-sp" aria-label="カート">
+                <img src="../img/cart.png" alt="">
+            </a>
+
+            <button class="toggle_btn" aria-label="メニュー" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <div id="mask"></div>
+        </div>
+
+        <div class="headersnsicon">
+            <a href="https://lin.ee/OdKbkLJv"><img src="../img/line.png" alt="公式ライン"height="25"></a>
+            <a href="https://www.instagram.com/omhaus.jp/"><img src="../img/Instagram.png" alt="公式インスタグラム"height="25"></a>
+            <a href="💛"><img src="../img/cart.png" alt="カート"height="25"></a>
+        </div>
+    </div>
+
+
+
+</header>
+
+<!-- ヒーロー -->
+<section class="hero">
+
+
+    
+</section>
+
+
+<!--コンテンツは1200px-->
+
+
+<!-----------------💛💛💛 内容 💛💛💛----------------->
+
+
+<section>
+<h2>PRIVACY POLICY</h2>
+<h3>ー　プライバシーポリシー　ー</h3>
+
+<div class="accordion_area">
+
+    <p>
+        オムハウス（以下，「当社」といいます。）は，本ウェブサイト上で提供するサービス（以下,「本サービス」といいます。）における，ユーザーの個人情報の取扱いについて，以下のとおりプライバシーポリシー（以下，「本ポリシー」といいます。）を定めます。
+    </p>
+
+
+  <div class="accordion_one">
+    <button class="accordion_header" type="button" aria-expanded="false">
+        <h4>個人情報とは</h4>
+      <span class="i_box"><i class="one_i"></i></span>
+    </button>
+    <div class="accordion_inner">
+      <div class="box_one">
+        <p class="txt_a_ac">
+          「個人情報」とは，個人情報保護法にいう「個人情報」を指すものとし，生存する個人に関する情報であって，当該情報に含まれる氏名，生年月日，住所，電話番号，連絡先その他の記述等により特定の個人を識別できる情報及び容貌，指紋，声紋にかかるデータ，及び健康保険証の保険者番号などの当該情報単体から特定の個人を識別できる情報（個人識別情報）を指します。
+        </p>
+      </div>
+    </div>
+  </div>
+
+    <div class="accordion_one">
+    <button class="accordion_header" type="button" aria-expanded="false">
+        <h4>個人情報を収集・利用する目的</h4>
+      <span class="i_box"><i class="one_i"></i></span>
+    </button>
+    <div class="accordion_inner">
+      <div class="box_one">
+        <p class="txt_a_ac">
+                  当社が個人情報を収集・利用する目的は，以下のとおりです。
+        </p>
+        <div class="list">
+        <ol class="num-list">
+            <li>
+当社サービスの提供・運営のため
+            </li>
+            <li>
+ユーザーからのお問い合わせに回答するため（本人確認を行うことを含む）
+            </li>
+            <li>
+ユーザーが利用中のサービスの新機能，更新情報，キャンペーン等及び当社が提供する他のサービスの案内のメールを送付するため
+            </li>
+            <li>
+メンテナンス，重要なお知らせなど必要に応じたご連絡のため
+            </li>
+            <li>
+利用規約に違反したユーザーや，不正・不当な目的でサービスを利用しようとするユーザーの特定をし，ご利用をお断りするため
+            </li>
+            <li>
+ユーザーにご自身の登録情報の閲覧や変更，削除，ご利用状況の閲覧を行っていただくため
+            </li>
+            <li>
+有料サービスにおいて，ユーザーに利用料金を請求するた
+            </li>
+            <li>
+上記の利用目的に付随する目的
+            </li>
+
+        </ol>
+        </div>
+        </p>
+      </div>
+    </div>
+  </div>
+
+    <div class="accordion_one">
+    <button class="accordion_header" type="button" aria-expanded="false">
+        <h4>個人情報の管理と保護</h4>
+      <span class="i_box"><i class="one_i"></i></span>
+    </button>
+    <div class="accordion_inner">
+      <div class="box_one">
+        <p class="txt_a_ac">
+個人情報の管理は、厳重に行うこととし、次に掲げる場合を除き、利用者の同意がない限り、第三者に対しデータを開示・提供することはいたしません。また、安全性を考慮し、個人情報への不正店舗案内、個人情報の紛失、破壊、改ざんおよび漏えい等のリスクに対する予防並びに是正に関する対策を講じます。
+        </p>
+        <div class="list">
+        <ol class="num-list">
+            <li>
+公衆衛生の向上または児童の健全な育成の推進のために特に必要がある場合であって、利用者の同意を得ることが困難である場合
+            </li>
+            <li>
+国の機関もしくは地方公共団体またはその委託を受けた者が法令の定める事務を遂行することに対して協力する必要がある場合であって、利用者の同意を得ることにより当該事務の遂行に支障を及ぼすおそれがある場合
+            </li>
+            <li>
+その他法令で認められる場合
+            </li>
+        </ol>
+        </div>
+        </p>
+      </div>
+    </div>
+  </div>
+
+    <div class="accordion_one">
+      <button class="accordion_header" type="button" aria-expanded="false">
+          <h4>個人情報の取扱いの委託</h4>
+        <span class="i_box"><i class="one_i"></i></span>
+      </button>
+      <div class="accordion_inner">
+        <div class="box_one">
+          <p class="txt_a_ac">
+当社は、利用目的の達成に必要な範囲内において、個人データの取扱いの全部または一部を委託する場合がございます。この場合、当社は、委託先としての適格性を十分審査するとともに、契約にあたって守秘義務に関する事項等を定め、委託先に対する必要かつ適切な監督を行います。
+          </p>
+        </div>
+      </div>
+    </div>
+
+  <div class="accordion_one">
+    <button class="accordion_header" type="button" aria-expanded="false">
+        <h4>第三者提供</h4>
+      <span class="i_box"><i class="one_i"></i></span>
+    </button>
+    <div class="accordion_inner">
+      <div class="box_one">
+        <p class="txt_a_ac">
+当社は、個人情報保護法その他の法令に基づき開示が認められる場合を除き、あらかじめ利用者の同意を得ないで、個人情報を第三者に提供しません。ただし、次に掲げる場合は上記に定める第三者への提供には該当しません。
+        </p>
+      <div class="list">
+        <ol class="num-list">
+            <li>
+当社が利用目的の達成に必要な範囲内において個人情報の取扱いの全部または一部を委託する場合
+            </li>
+            <li>
+合併その他の事由による事業の承継に伴って個人情報が提供される場合
+            </li>
+            <li>
+個人情報保護法の定めに基づき共同利用する場合
+            </li>
+        </ol>
+        </div>
+        </p>
+      </div>
+    </div>
+    </div>
+
+    <div class="accordion_one">
+    <button class="accordion_header" type="button" aria-expanded="false">
+        <h4>個人情報の開示</h4>
+      <span class="i_box"><i class="one_i"></i></span>
+    </button>
+    <div class="accordion_inner">
+      <div class="box_one">
+        <p class="txt_a_ac">
+当社は、利用者（本人に限る。本条において以下同じ）から当社の保有する個人情報の開示を求められたときは、利用者に対し、遅滞なくこれを開示します。但し、開示することにより次のいずれかに該当する場合は、その全部または一部を開示しないこともあり、開示しない決定をした場合には、その旨を遅滞なく通知します。
+        </p>
+      <div class="list">
+        <ol class="num-list">
+            <li>
+              利用者または第三者の生命、身体、財産その他の権利利益を害するおそれがある場合
+
+            </li>
+            <li>
+              当社の業務の適正な実施に著しい支障を及ぼすおそれがある場合
+
+            </li>
+            <li>
+              その他法令に違反することとなる場合
+
+            </li>
+        </ol>
+        </div>
+        </p>
+      </div>
+    </div>
+    </div>
+
+    <div class="accordion_one">
+      <button class="accordion_header" type="button" aria-expanded="false">
+          <h4>個人情報の訂正等</h4>
+        <span class="i_box"><i class="one_i"></i></span>
+      </button>
+      <div class="accordion_inner">
+          <div class="box_one">
+            <div class="list">
+              <ol class="num-list">
+                  <li>
+利用者は、当社の保有する個人情報が誤った情報である場合には、当社に対し、当該個人情報の訂正、追加または削除（以下「訂正等」といいます）を請求することができます。
+                  </li>
+                  <li>
+前項の請求を受けた場合、当社は遅滞なく必要な調査を行い、その結果前項の請求に理由があると判断した場合には、遅滞なく当該個人情報の訂正等を行います。
+                  </li>
+                  <li>
+当社は、前項に基づき訂正等の実施・不実施について判断した場合には、遅滞なく、利用者ご本人に対してご連絡いたします。
+                  </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+    </div>  
+
+    <div class="accordion_one">
+      <button class="accordion_header" type="button" aria-expanded="false">
+          <h4>個人情報の利用停止等</h4>
+        <span class="i_box"><i class="one_i"></i></span>
+      </button>
+      <div class="accordion_inner">
+          <div class="box_one">
+            <div class="list">
+              <ol class="num-list">
+                  <li>
+利用者は、当社に対し、当社の保有する個人データの利用の停止、消去または第三者提供の停止（以下「利用停止等」といいます）を請求することができます。
+                  </li>
+                  <li>
+当社は、前項の請求を受けた場合には、遅滞なく必要な調査を行い、その結果前項の請求に理由があると判断した場合には、当該個人データの利用停止等を行うものとします。但し、個人情報の利用停止等に多額の費用を要する場合その他利用停止等を行うことが困難な場合であって、利用者の権利利益を保護するために必要なこれに代わるべき措置をとれる場合は、この代替策を講じます。
+                  </li>
+                  <li>
+当社は、前項に基づき利用停止等の実施・不実施について判断した場合には、遅滞なく、利用者ご本人に対してご連絡いたします。
+                  </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+    </div>  
+
+    <div class="accordion_one">
+    <button class="accordion_header" type="button" aria-expanded="false">
+        <h4>Cookie（クッキー）その他の技術の利用</h4>
+      <span class="i_box"><i class="one_i"></i></span>
+    </button>
+      <div class="accordion_inner">
+          <div class="box_one">
+          <p class="txt_a_ac">
+当社のサービスは、Cookieおよびこれに類する技術を利用することがあります。これらの技術は、当社による当社のサービスの利用状況等の把握に役立ち、サービス向上に資するものです。Cookieを無効化されたい場合は、ウェブブラウザの設定を変更することによりCookieを無効化することができます（Cookieを無効化すると、当社のサービスの一部の機能をご利用いただけなくなる場合があります）。
+          </p>
+          </div>
+        </div>
+    </div>  
+
+    <div class="accordion_one">
+    <button class="accordion_header" type="button" aria-expanded="false">
+        <h4>プライバシーポリシーの変更手続</h4>
+      <span class="i_box"><i class="one_i"></i></span>
+    </button>
+      <div class="accordion_inner">
+          <div class="box_one">
+          <p class="txt_a_ac">
+当社は本ポリシーの内容を適宜見直し、その改善に努めます。本ポリシーの内容は、法令その他本ポリシーに別段の定めのある事項を除いて、変更することができるものとします。変更後のプライバシーポリシーは、当社所定の方法により、利用者に通知し、または当社ウェブサイトに掲載したときから効力を生じるものとします。
+          </p>
+          </div>
+        </div>
+    </div>  
+
+    <div class="accordion_one">
+    <button class="accordion_header" type="button" aria-expanded="false">
+        <h4>法令、規範の遵守</h4>
+      <span class="i_box"><i class="one_i"></i></span>
+    </button>
+      <div class="accordion_inner">
+          <div class="box_one">
+          <p class="txt_a_ac">
+当社は、保有する個人情報に関して適用される日本の法令、その他規範を遵守します。
+
+
+          </p>
+          </div>
+        </div>
+    </div>  
+
+    <div class="accordion_one">
+    <button class="accordion_header" type="button" aria-expanded="false">
+        <h4>苦情および相談への対応</h4>
+      <span class="i_box"><i class="one_i"></i></span>
+    </button>
+      <div class="accordion_inner">
+          <div class="box_one">
+          <p class="txt_a_ac">
+当社は、個人情報の取扱いに関する利用者からの苦情、相談を受け付け、適切かつ迅速に対応いたします。また、利用者からの当該個人情報の開示、訂正、追加、削除、利用または提供の拒否などのご要望に対しても、適切かつ迅速に対応いたします。
+          </p>
+          </div>
+        </div>
+    </div>  
+
+    <div class="accordion_one">
+    <button class="accordion_header" type="button" aria-expanded="false">
+        <h4>安全管理措置</h4>
+      <span class="i_box"><i class="one_i"></i></span>
+    </button>
+      <div class="accordion_inner">
+          <div class="box_one">
+          <p class="txt_a_ac">
+当社が利用者よりお預かりした個人情報は、個人情報ファイルへの店舗案内制限の実施、店舗案内ログの記録および外部からの不正店舗案内防止のためのセキュリティ対策の実施等、組織的、物理的、人的、技術的施策を講じることで個人情報への不正な侵入、個人情報の紛失、破壊、改ざん、および漏えい等を防止いたします。万一、利用者の個人情報の漏えい等の事故が発生した場合、当社は、個人情報保護法および関連するガイドラインに則り、速やかに監督官庁への報告を行うとともに、当該監督官庁の指示に従い、類似事案の発生防止措置および再発防止措置等の必要な対応を行います。
+          </p>
+          </div>
+        </div>
+    </div>  
+
+    <div class="accordion_one">
+    <button class="accordion_header" type="button" aria-expanded="false">
+        <h4>お問い合わせ</h4>
+      <span class="i_box"><i class="one_i"></i></span>
+    </button>
+      <div class="accordion_inner">
+          <div class="box_one">
+          <p class="txt_a_ac">
+                  当社の個人情報の取り扱いに関するお問い合わせは
+          <a href="../contact/index.html">お問い合わせフォーム</a>よりお気軽にお問い合わせください。
+
+          </p>
+          </div>
+        </div>
+    </div>  
+
+  
+</div>
+
+</section>
+
+<!-----------------💛💛💛 フッター 💛💛💛----------------->
+
+<footer>
+
+<div class="footerlogo">
+    <a href="../index.html"><img src="../img/logo_pink.png" alt="オムハウス" width="200"></a>
+    
+</div>
+
+<nav>
+    <ul>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="../price/index.html">PRICE</a></div>
+            <span class="footerjp">料金案内</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="../orderguide/index.html">ORDER GUIDE</a></div>
+            <span class="footerjp">ご注文の流れ</span></div>
+        </li>        <li><div class="footerlist">
+            <div class="footerlink"><a href="../works/index.html">WORKS</a></div>
+            <span class="footerjp">制作実績</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="../onlinestore/index.html">ONLINE STORE</a></div>
+            <span class="footerjp">オンラインストア</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="../access/index.html">SHOP INFO</a></div>
+            <span class="footerjp">店舗案内</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="../contact/index.html">CONTACT</a></div>
+            <span class="footerjp">お見積り・ご相談</span></div>
+        </li>
+        <li><div class="footerlist">
+            <div class="footerlink"><a href="../privacy policy/index.html">PRIVACY POLICY</a></div>
+            <span class="footerjp">プライバシーポリシー</span></div>
+        </li>        
+    </ul>
+</nav>
+
+
+
+<div class="snsicon">
+    <a href="https://lin.ee/OdKbkLJv"><img src="../img/line.png" alt="公式ライン"height="25"></a>
+    <a href="https://www.instagram.com/omhaus.jp/"><img src="../img/Instagram.png" alt="公式インスタグラム"height="25"></a>
+</div>
+
+<div class="copyright">
+    <p>@2026 OM HAUS</p>
+</div>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>

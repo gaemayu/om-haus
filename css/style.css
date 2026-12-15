@@ -1,0 +1,3648 @@
+@charset "utf-8";
+/* CSS Document */
+
+
+/*----------------------- 🔶🔶🔶PC全体設定🔶🔶🔶 -----------------------*/
+body{
+    background-color: #d9d9d9;
+    color: #000000;
+    margin: 0 auto;
+}
+img{
+  max-width:100%;
+  height:auto;
+}
+
+a{
+    text-decoration: none;
+    color:inherit;
+}
+.boldonse-regular {
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+.noto-sans-jp {
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+}
+
+nav li{
+  font-optical-sizing: auto;
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.2em;
+  font-size: 11px;
+  text-align: center;
+}
+
+h1{
+  font-optical-sizing: auto;
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.2em;
+  font-size: 40px;
+  text-align: center;
+}
+
+h2{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+  text-align: center;
+  font-size: 23px;
+}
+
+.privacy h2,
+.contact h2,
+.works h2,
+.orderguide h2,
+.price h2,
+.access h2{
+  font-optical-sizing: auto;
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  font-size: 50px;
+  text-align: center;
+  margin-top: 150px;
+}
+.privacy h3,
+.contact h3,
+.works h3,
+.orderguide h3,
+.price h3,
+.access h3{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 20px;
+  margin-top: 30px;
+  margin-bottom: 100px;
+  text-align: center;
+
+}
+
+p{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 15px;
+
+}
+
+.top_mgb{
+  margin-bottom: 200px;
+}
+.top_mgb_2{
+  margin-bottom: 100px;
+}
+
+
+/*----------------------- 🔶🔶🔶PC固定チケット🔶🔶🔶 -----------------------*/
+.reserve-button {
+  position: fixed;
+  right: 0;
+  top: 65%;
+  z-index: 9999;
+  margin-right: 20px;
+  /* filter: drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.5)); */
+  }
+
+
+.reserve-button:hover {
+  transform: scale(1.1);
+}
+
+.reserve-button-sp{
+  display: none;
+}
+
+/*----------------------- 🔶🔶🔶PCヘッダー🔶🔶🔶 -----------------------*/
+
+#navArea,
+.cart-sp{
+  display: none;
+}
+
+/* ===== 固定ヘッダー ===== */
+
+ /* ヘッダー全体 */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 160px;
+  background-color: #d9d9d9;
+  color: #000;
+  transition: transform 0.3s ease;
+}
+
+/* スクロール時に隠す */
+.site-header.hide {
+    transform: translateY(-100%);
+}
+
+/* ヘッダー内側 */
+.site-header .inner {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    height: 160px;
+    padding: 0 55px;
+    box-sizing: border-box;
+}
+
+/* ロゴ */
+
+.site-header h1 img {
+  display: block;
+  width: 400px;
+  height: auto;
+}
+
+/* ナビゲーション全体 */
+.site-header .inner > nav {
+    margin-left: auto;
+    margin-right: 20px;
+}
+
+/* ナビゲーションリスト */
+.site-header nav > ul {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 55px;
+  list-style: none;
+}
+
+/* ナビゲーション共通 */
+.site-header nav > ul > li {
+  position: relative;
+  display: block;
+  white-space: nowrap;
+  font-family: "Boldonse", system-ui;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+
+.site-header nav a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 通常リンクのホバー */
+.site-header nav > ul > li > a:hover {
+  color: #c10078;
+}
+
+/* CONTACT */
+.site-header .navcontact {
+    padding: 15px 22px;
+    background-color: #c10078;
+    color: #d9d9d9;
+    transition: 0.3s;
+}
+
+.site-header .navcontact:hover {
+    background-color: #043a05;
+    color: #d9d9d9;
+}
+
+/* SNS */
+.headersnsicon{
+  display: flex;
+  gap: 17px;
+}
+.site-header .headersnsicon img {
+    display: block;
+    width: 40px;
+    height: auto;
+}
+
+
+
+/* ========================================
+   DROPDOWN
+======================================== */
+
+/* SILKSCREEN親メニュー */
+.site-header .gnavi__list {
+    position: relative;
+    width: auto;
+}
+
+/* 親メニューリンク */
+.site-header .gnavi__trigger {
+    position: relative;
+    z-index: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 15px;
+    width: auto;
+    box-sizing: border-box;
+
+    background-color: transparent;
+    color: #000;
+    white-space: nowrap;
+    transition: color 0.3s;
+}
+
+/* 親メニューの背景 */
+.site-header .gnavi__trigger::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+
+    width: 120%;
+    height: 100%;
+
+    background-color: #c10078;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+/* 親メニューのホバー */
+.site-header .gnavi__list:hover > .gnavi__trigger,
+.site-header .gnavi__list:focus-within > .gnavi__trigger {
+    color: #d9d9d9;
+}
+
+.site-header .gnavi__list:hover > .gnavi__trigger::before,
+.site-header .gnavi__list:focus-within > .gnavi__trigger::before {
+    opacity: 1;
+}
+
+/* 矢印 */
+.site-header .menu-arrow {
+    flex-shrink: 0;
+    font-size: 9px;
+    letter-spacing: 0;
+}
+
+/* ドロップダウン */
+.site-header .dropdown__lists {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1001;
+
+    width: 120%;
+    margin: 0;
+    padding: 0 15px 8px 25px;
+    box-sizing: border-box;
+
+    background-color: #c10078;
+    list-style: none;
+    text-align: left;
+}
+
+/* ドロップダウンを表示 */
+.site-header .gnavi__list:hover > .dropdown__lists,
+.site-header .gnavi__list:focus-within > .dropdown__lists {
+    display: block;
+}
+
+/* 子メニュー */
+.site-header .dropdown__lists li {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+}
+
+/* 子メニューのリンク */
+.site-header .dropdown__lists li a {
+    display: block;
+    padding: 12px 0;
+    color: #d9d9d9;
+    font-family: "Boldonse", system-ui;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    transition: color 0.2s;
+}
+
+/* 子メニューのホバー */
+.site-header .dropdown__lists li a:hover {
+    color: #043a05;
+}
+
+/* ===== ヒーロー ===== */
+
+.hero{
+  padding-top: 160px;
+}
+
+.herobg img{
+  width: 100%;
+}
+
+
+
+
+
+
+
+
+/*----------------------- 🔶🔶🔶PCフッター🔶🔶🔶 -----------------------*/
+
+footer{
+  background-color: #000;
+	width: 100%;
+	padding-top:100px;
+  padding-bottom: 40px;
+	margin: 0 auto;
+  margin-top: 200px;
+	}
+
+footer nav ul{
+    font-family: "Jost", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 900;
+    font-style: normal;
+    font-size: 16px;
+    color: #d9d9d9;
+    list-style: none;
+    display:flex; 
+    justify-content: center;
+    gap: 4%;
+}
+
+.footerlist{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+footer nav a {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+}
+footer nav a::after {
+  position: absolute;
+  bottom: -5px;
+  left: -20%;
+  content: '';
+  width: 140%;
+  height: 2px;
+  background: #043a05;
+  transform: scale(0, 1);
+  transform-origin: center top;
+  transition: transform .3s;
+}
+footer nav a:hover::after {
+  transform: scale(1, 1);
+}
+
+.footerjp{
+    margin-top: 5px;
+    font-family: "Noto Sans JP", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-style: normal;
+    font-size: 13px;
+    justify-content: center;
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+}
+
+.footerlink:hover + .footerjp {
+  opacity: 1;
+  visibility: visible;
+}
+
+.footerlogo{
+    width: fit-content;
+    margin: 0 auto;
+    margin-bottom: 70px;
+}
+
+.snsicon{
+    width: fit-content;
+    margin: 0 auto;
+    margin-top: 60px;
+    display: flex;
+    gap: 20px;
+}
+
+footer .snsicon img{
+  height: 40px;
+}
+
+.copyright{
+  width: fit-content;
+  padding-top: 40px;
+  margin: 0 auto;
+  color: #d9d9d9;
+}
+
+
+  
+/*----------------------- 🔶🔶🔶PCTOPページ🔶🔶🔶 -----------------------*/
+
+/* 非表示スマホ */
+.herobgsp,
+.aboutsp,
+.menusp,
+.sp-store-slider{
+  display: none;
+}
+
+
+.top .about{
+  display: flex;
+  width: fit-content;
+  margin: 0 auto;
+  margin-top: 150px;
+  gap: 100px;
+}
+
+.top h2{ 
+  font-optical-sizing: auto;
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0em;
+  font-size: 90px;
+  text-align: left;
+  line-height: 150px;
+
+}
+
+.top .about .abouttext{
+  max-width: 300px;
+  padding: 15px;
+}
+
+.top .about p{ 
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 15px;
+  text-align: left;
+  line-height: 30px;
+}
+
+.top .menu{
+  max-width: 1080px;
+  display: flex;
+  gap: 40px;
+  margin: 0 auto;
+  justify-content: center;
+  margin-top: 150px;
+}
+
+.top .hidari,
+.top .migi{
+  width: 50%;
+}
+
+
+.top .hidariinner,
+.top .migi{
+  border-radius: 50px;
+  padding: 30px;
+  padding-left: 50px;
+}
+
+.top .hidariinner{
+  height: 180px;
+  gap: 40px;
+}
+.top .migi{
+  height: 400px;
+}
+
+.top .hidari{
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+
+/* カード共通 */
+.top .hidariinner,
+.top .migi {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 50px;
+}
+
+/* 画像 */
+.top .menu-img {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+/* ホバー時に画像をズーム */
+.top .hidariinner:hover .menu-img,
+.top .migi:hover .menu-img {
+    transform: scale(1.08);
+}
+
+/* 文字を画像より前面に */
+.top .menu-text {
+    position: relative;
+    z-index: 1;
+}
+
+
+.top .hidariinner h3,
+.top .migi h3{
+  font-optical-sizing: auto;
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0em;
+  font-size: 40px;
+  text-align: left;
+}
+
+.top h4{
+  margin-top: 150px;
+
+  font-optical-sizing: auto;
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0em;
+  font-size: 45px;
+  text-align: center;
+}
+
+.top .onlinestore{
+  padding: 0 12%;
+}
+
+.top .btn{
+  width: fit-content;
+  text-align: center;
+  border: #043a05 solid 3px;
+  padding: 15px 60px;
+  transition-duration: 0.5s;
+  white-space: nowrap;
+  margin: 60px auto;
+}
+
+.top .btn:hover{
+background-color: #043a05;
+}
+
+.top .onlinestore h5{
+  font-optical-sizing: auto;
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 18px;
+  text-align: center;
+}
+
+
+
+/* ===== slick の見本（どの見本も同じ） ===== */
+.top .slider .slick-slide {
+  box-sizing: border-box;
+  padding: 0 4px;
+}
+/* 動きを減らす設定のとき（slick がつける動きも止める） */
+@media (prefers-reduced-motion: reduce) {
+  .slick-track, .slick-list { transition: none !important; }
+}
+
+/* ===== ONLINE STORE スライダー ===== */
+
+.top .sliderArea {
+    position: relative;
+    padding: 0 70px;
+    margin-top: 90px;
+    margin-bottom: 40px;
+    box-sizing: border-box;
+}
+
+/* 商品画像 */
+.top .slider img {
+  display: block;
+  height: 200px;
+}
+
+/* 通常時 */
+.top .regular_3 a {
+  display: block;
+  background-color: transparent;
+}
+
+/* 商品画像 */
+.top .regular_3 a img {
+  display: block;
+  transition: opacity 0.3s ease;
+}
+
+/* ホバー時だけ背景を暗い緑に */
+.top .regular_3 a:hover {
+  background-color: rgba(47, 164, 72, 0.358);
+
+}
+
+.top .regular_3 a:hover img {
+  opacity: 0.5;
+}
+
+/* トートバッグを中央寄せ */
+.top .slider .toteimg {
+    display: block;
+    width: 100%;
+}
+
+.top .slider .toteimg img {
+    margin: 0 auto;
+}
+
+
+.top .sliderArea .slick-slide {
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+/* 左右の矢印ボタン共通 */
+.top .sliderArea .regular_3 .slick-prev,
+.top .sliderArea .regular_3 .slick-next {
+    position: absolute;
+    top: 50%;
+    z-index: 10;
+
+    width: 50px;
+    height: 100%;
+    min-height: 200px;
+
+    background-color: #c10078;
+    border: none;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 左の矢印 */
+.top .sliderArea .regular_3 .slick-prev {
+    left: -70px;
+}
+
+/* 右の矢印 */
+.top .sliderArea .regular_3 .slick-next {
+    right: -70px;
+}
+
+/* 三角形の矢印 */
+.top .sliderArea .regular_3 .slick-prev::before,
+.top .sliderArea .regular_3 .slick-next::before {
+    font-family: Arial, sans-serif;
+    font-size: 30px;
+    color: #d9d9d9;
+    opacity: 1;
+    line-height: 1;
+}
+
+.top .sliderArea .regular_3 .slick-prev::before {
+    content: "◀";
+}
+
+.top .sliderArea .regular_3 .slick-next::before {
+    content: "▶";
+}
+
+/* ホバー */
+.top .sliderArea .regular_3 .slick-prev:hover,
+.top .sliderArea .regular_3 .slick-next:hover {
+    background-color: #043a05;
+}
+
+/* SHOP INFO全体 */
+.top .access{
+  margin-bottom: 150px;
+}
+
+
+.top .accessinner {
+  display: flex;
+  width: 80%;
+  margin: 0 auto;
+  padding: 0 auto;
+align-items: center;
+}
+
+/* 左側の店舗情報 */
+.top .accessinner .info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: fit-content;
+  padding-top: 100px;
+  margin-left: auto;
+  margin-right: 50px;
+}
+
+.top .info > .btn{
+margin-top: 20px;
+}
+
+
+.top .accessinner .info > img{
+max-width: 400px;
+margin-bottom: 50px;
+}
+
+.top .accessinner .info > p{
+text-align: left;
+}
+
+.top .ekikara > p{
+  margin-top: 20px;
+ font-size: 20px;
+ color: #c10078;
+}
+
+/* Googleマップ */
+.top .map-container {
+  position: relative;
+  width: 50%;
+  aspect-ratio: 1.4 / 1;
+  margin-top: 40px;
+  overflow: hidden;
+
+}
+
+/* 地図本体 */
+.top .map-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.top .btn img{
+  height: 20px;
+}
+
+/*----------------------- 🔶🔶🔶PC料金案内🔶🔶🔶 -----------------------*/
+
+.price section{
+  width: 70%;
+  margin: 0 auto;
+}
+
+.price .pricedetail{
+  width: 70%;
+  margin: 0 auto;
+}
+
+.price .pricedetail-hyou{
+  width: 60%;
+  padding: 0 40px;
+}
+
+.price .bodytext{
+ padding: 0 40px;
+}
+
+.price .pricedetail-example{
+  width: 40%;
+}
+
+.price .sikumi-text{
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.price .sikumi{
+  display: flex;
+  gap: 30px;
+  margin: 0 auto;
+  margin-top: 100px;
+  width: fit-content;
+}
+
+.price .sikumi-inner{
+  border: #043a05 5px solid;
+  border-radius: 50px;
+  width: 30%;
+
+  padding: 30px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.price .sikumi-midasi,
+.price .pricedetail-midasi{
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+
+}
+
+/* +マーク */
+/* ＋マークの土台 */
+.price .price-plus {
+  position: relative;
+  flex: 0 0 35px;
+  width: 35px;
+  height: 35px;
+  align-self: center;
+}
+
+/* 横棒・縦棒共通 */
+.price .price-plus::before,
+.price .price-plus::after {
+  content: "";
+  position: absolute;
+  background-color: #043a05;
+}
+
+/* 横棒 */
+.price .price-plus::before {
+  width: 100%;
+  height: 7px;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+/* 縦棒 */
+.price .price-plus::after {
+  width: 7px;
+  height: 100%;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+
+
+.price .pricedetail{
+  margin-top: 200px;
+}
+
+.price .pricedetail-midasi{
+  margin-top: 100px;
+  margin-bottom: 30px;
+}
+
+.price .pricedetail-inner{
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.price .pricedetail-inner2{
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.price .body{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 表 */
+
+.price-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 3px solid #043a05;
+  border-radius: 30px;
+  overflow: hidden;
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+
+/* セル共通 */
+.price-table th,
+.price-table td {
+  padding: 30px 30px;
+  border-bottom: 3px solid #043a05;
+  font-size: 14px;
+}
+
+/* 左側 */
+.price-table th {
+  text-align: left;
+  font-weight: bold;
+  border-right: 3px solid #043a05;
+  font-size: 23px;
+  width: 65%;
+}
+
+/* 右側 */
+.price-table td {
+  text-align: center;
+  font-weight: bold;
+  white-space: nowrap;
+  font-size: 23px;
+  width: 35%;
+}
+
+/* 最終行の下線を消す */
+.price-table tr:last-child th,
+.price-table tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* テキスト */
+
+.price h4{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 22px;
+
+  padding: 0 20px;
+  margin-bottom: 30px;
+
+  text-decoration: underline;
+  text-decoration-color: #043a05; /* 線の色 */
+  text-decoration-thickness: 2px;  /* 線の太さ */
+  text-underline-offset: 0.5em;   /* 文字からの距離 */
+}
+
+.price p{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 13px;
+  line-height: 24px;
+}
+
+.price .sikumi-midasi h1{
+  font-optical-sizing: auto;
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  font-size: 40px;
+  text-align: center;
+  margin-top: 0px;
+  color: #c10078;
+}
+
+.price .sikumi-midasi h2{
+  font-optical-sizing: auto;
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+  font-size: 30px;
+  text-align: left;
+  margin-top: 0px;
+}
+
+.price .sikumi-inner h3{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 25px;
+  text-align: left;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.price .pricedetail-example > p{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 20px;
+  margin-bottom: 30px;
+}
+
+.price .example{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 20px;
+}
+
+.price .pricedetail-midasi h1{
+  font-optical-sizing: auto;
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  font-size: 45px;
+  text-align: center;
+  margin-top: 0px;
+  color: #c10078;
+}
+
+.price .pricedetail-midasi h2{
+  font-optical-sizing: auto;
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+  font-size: 35px;
+  text-align: left;
+  margin-top: 0px;
+}
+
+.price .pricedetail-midasi h3{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 25px;
+  text-align: left;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.price .etc p{
+  font-optical-sizing: auto;
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0em;
+  font-size: 45px;
+  text-align: center;
+  margin-top: 0px;
+  padding-bottom: 60px;
+  color: #043a05;  
+}
+
+.price .sikumi-inner p,
+.price .small{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 15px;
+  line-height: 27px;
+}
+
+.price .medium{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 27px;
+}
+
+.price .large{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 35px;
+  line-height: 27px;
+}
+
+
+
+/* 例 */
+
+.pricedetail-example img{
+  margin-bottom: 40px;
+}
+
+.price .print-ex img{
+  width: 50%;
+  margin-bottom: 0;
+}
+
+.price .print-ex{
+  display: flex;
+  align-items: center;
+  margin-bottom: 40px;
+  gap:10px;
+}
+
+/* GET A QUOTE */
+.getaquote{
+  width: fit-content;
+  padding-top: 200px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.getaquote-midasi{
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  margin: 0 auto;
+
+}
+
+.quote-arrows {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.quote-arrows span {
+  width: 38px;
+  height: 44px;
+  background-color: #c10078;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.quote-arrows.left span {
+  transform: rotate(180deg);
+}
+
+.getaquote p{
+
+  text-align: center;
+}
+
+
+.btn-green{
+  width: fit-content;
+  text-align: center;
+  background-color: #043a05;
+  padding: 20px 60px;
+  transition-duration: 0.5s;
+  white-space: nowrap;
+  margin: 20px auto;
+}
+
+.btn-green:hover{
+background-color: #c10078;
+}
+
+.btn-green p{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 15px;
+  color: #d9d9d9;  
+}
+
+.getaquote-midasi h7{
+  font-optical-sizing: auto;
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  font-size: 40px;
+  line-height: 22px;  
+}
+
+
+
+
+/*----------------------- 🔶🔶🔶PCご注文方法🔶🔶🔶 -----------------------*/
+
+.orderguide section{
+  width: 75%;
+  margin: 0 auto;
+}
+
+.orderguide-title{
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+}
+
+.titlejp{
+  border-bottom: 3px solid #043a05;
+  flex: 1;
+  transform: translateY(-5px); 
+  padding-right: 30px;
+}
+
+
+/* オーダーフロー */
+
+.orderflowall{
+padding-top: 100px;
+}
+
+.orderflow{
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40px;
+}
+
+.orderflow-card{
+  width: 15%;
+}
+
+.orderflow-card img{
+  width: 100%;
+}
+
+
+.orderflow-arrows{
+  width: 27px;
+  height: 30px;
+  background-color: #c10078;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+
+  margin-top: 130px;
+}
+
+
+/* オーダーガイド */
+.orderguide .orderdetails{
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  margin-top: 100px;
+  margin-bottom: 150px;
+}
+
+.orderguide .orderdetails-img{
+  flex: 1;
+}
+
+/* ORDER DETAILS 全体 */
+.orderdetals-soto {
+  display: grid;
+  grid-template-columns: max-content 2px max-content;
+  column-gap: 35px;
+  align-items: stretch;
+  margin-top: 40px;
+  width: 80%;
+}
+
+/* 左右のグループ */
+.orderdetals-naka {
+  display: grid;
+  grid-template-rows: repeat(3, auto);
+  row-gap: 30px;
+}
+
+/* 左側の列幅 */
+.orderdetals-naka.left {
+  grid-template-columns: 70px 110px max-content;
+}
+
+/* 右側の列幅 */
+.orderdetals-naka.right {
+  grid-template-columns: 70px 90px max-content;
+}
+
+/* 各項目 */
+.order-item {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  column-gap: 20px;
+}
+
+/* アイコン */
+.orderguide .order-icon {
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orderguide .order-icon img {
+  width: auto;
+  height: auto;
+  max-width: none;
+  flex-shrink: 0;
+  transform: scale(0.28);
+  transform-origin: center;
+  display: block;
+}
+
+/* 英語見出し */
+.orderguide .order-item h3 {
+  margin: 0;
+  white-space: nowrap;
+  text-align: left;
+}
+
+/* 日本語説明 */
+.orderguide .order-item p {
+  margin: 0;
+  text-align: left;
+}
+
+/* 中央の縦線 */
+.orderdetals-icon-line {
+  width: 3px;
+  height: 100%;
+  background-color: #043a05;
+}
+.datasoto .orderdetals-icon-line {
+  height: auto;
+  align-self: stretch;
+}
+/* デザインデータ */
+
+.orderguide .datasoto{
+  display: flex;
+  justify-content: space-between;
+  padding: 40px;
+  gap: 20px;
+}
+
+.data-inner{
+  width:28%;
+  padding-top: 10px;
+  padding-bottom: 20px;
+}
+
+.filesoto{
+  display: flex;
+  justify-content: space-between;
+}
+
+.filenaka{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 0;
+}
+
+.filenaka img,
+.data-souhu img{
+  height: 50px;
+}
+
+.data-inner ul{
+  padding-top: 20px;
+  list-style-position: inside;
+
+}
+
+.data-souhu{
+  padding-top: 30px;
+  padding-bottom: 20px;
+
+  display: flex;
+  gap: 20px;
+}
+
+.data-inner .btn{
+  width: fit-content;
+  border: #043a05 solid 3px;
+  padding: 10px 20px;
+  transition-duration: 0.5s;
+  white-space: nowrap;
+  margin: 0 auto;
+  margin-top: 20px;
+  
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 900;
+  font-style: normal;
+  text-align: center;
+  font-size: 13px;
+}
+
+.data-inner .btn:hover{
+background-color: #043a05;
+}
+
+/* テキスト */
+
+
+.orderguide-title h4{
+  font-optical-sizing: auto;
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 40px;
+  text-align: left;
+  line-height: 40px;
+  color: #043a05;
+  white-space: nowrap;
+}
+
+.titlejp p{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 900;
+  font-style: normal;
+  font-size: 20px;
+  color: #043a05;
+  text-align: right;
+  line-height: 1;  
+  transform: translateY(1px);  
+  white-space: nowrap;
+}
+
+.number{
+  font-optical-sizing: auto;
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 30px;
+  text-align: left;
+  line-height: 60px;
+  color: #c10078;
+  white-space: nowrap;
+}
+
+.floweng p{
+  font-optical-sizing: auto;
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 20px;
+  text-align: left;
+  white-space: nowrap;
+  line-height: 60px;
+}
+
+.flowjp p{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 900;
+  font-style: normal;
+  font-size: 15px;
+  transform: translateY(-10px); 
+
+}
+
+/* 英語見出し */
+.orderguide .order-item h3 {
+  font-optical-sizing: auto;
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 15px;
+  text-align: left;  
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* 日本語説明 */
+.orderguide .order-item p {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.orderguide .order-item .small {
+  font-size: 11px;  
+  margin: 0;
+  white-space: nowrap;
+}
+
+.data-title h4{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 900;
+  font-style: normal;
+  font-size: 25px;  
+}
+
+.filenaka p{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 11px;    
+  text-align: center;
+  white-space: nowrap;
+  width: fit-content;
+}
+
+.data-inner p,
+.data-souhu-text p{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 13px;    
+  text-align: left;
+  white-space: nowrap;
+  line-height: 25px;
+}
+
+.data-inner li{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 13px;    
+  text-align: left;
+  white-space: nowrap;
+  line-height: 30px;
+}
+
+
+
+
+/*----------------------- 🔶🔶🔶PCWORKS🔶🔶🔶 -----------------------*/
+
+.works-grid {
+  width: 85%;
+  max-width: 1200px;
+  margin: 70px auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px 20px;
+}
+
+.works-item {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.works-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* カテゴリーメニュー */
+.works-category {
+  display: flex;
+  justify-content: center;
+  gap: 7%;
+  margin: 60px auto 80px;
+  padding-top: 50px;
+}
+
+.works-category button {
+  position: relative;
+  padding: 0 0 8px;
+  border: none;
+  background: none;
+
+  font-family: "Boldonse", system-ui;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  font-weight: 400;
+  color: #000;
+
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+/* アンダーライン */
+.works-category button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #c10078;
+
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+/* 選択中 */
+.works-category button.active {
+  color: #c10078;
+}
+
+.works-category button.active::after {
+  transform: scaleX(1);
+}
+
+/* ホバー */
+.works-category button:hover {
+  color: #c10078;
+}
+
+
+/*----------------------- 🔶🔶🔶PC店舗案内🔶🔶🔶 -----------------------*/
+
+.access section{
+  width: 70%;
+  margin: 0 auto;
+}
+.access-info{
+  display: flex;
+  justify-content: space-between;
+}
+
+.access-info > img{
+  width: 60%;
+}
+
+.infonaka{
+  width: 30%;
+}
+
+.infonaka > img{
+  width: 300px;
+  padding: 20px 0;
+}
+
+.access-sns{
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 30px;
+}
+
+.access-sns img{
+  width: 40px;
+}
+
+.shop-hours {
+  display: grid;
+  row-gap: 12px;
+  padding: 20px 30px;
+}
+
+.hours-row {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  align-items: center;
+}
+
+.hours-row h3,
+.hours-row p {
+  margin: 0;
+}
+
+.hours-row h3 {
+  font-weight: bold;
+}
+
+.hours-row p {
+  text-align: left;
+}
+
+.access .michi {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  grid-template-rows: 80px;
+  column-gap: 0px;
+  align-items: center;
+  padding: 10px;
+  padding-right: 20px;
+}
+
+.access .michi img {
+  max-width: none;
+  transform: scale(0.22);
+  transform-origin: center;
+  display: block;
+  justify-self: center;
+}
+
+/* マップ */
+
+.access .map-container {
+	position: relative;
+	height: 300px;
+  margin-top: 100px;
+  margin-bottom: 100px;
+}
+
+.access .map-container iframe {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+}
+
+
+
+/*  テキスト */
+
+.infonaka > p{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 15px;    
+  text-align: left;
+  white-space: nowrap;
+  line-height: 30px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  padding-left: 30px;
+}
+
+.hours-row h3{
+  font-optical-sizing: auto;
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 15px;
+  text-align: left;  
+  white-space: nowrap;
+}
+
+.hours-row p{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 20px;    
+  text-align: left;
+  white-space: nowrap;
+}
+
+
+.accessnaka h5{
+  font-optical-sizing: auto;
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 35px;
+  text-align: left;  
+  white-space: nowrap;
+  margin-bottom: 40px;
+}
+
+.michi p{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 14px;    
+  text-align: left;
+  white-space: nowrap;
+}
+
+
+/* 中央の縦線 */
+.orderdetals-icon-line {
+  width: 3px;
+  height: 100%;
+  background-color: #043a05;
+}
+.access .orderdetals-icon-line {
+  height: auto;
+  align-self: stretch;
+}
+/*----------------------- 🔶🔶🔶PCコンタクト🔶🔶🔶 -----------------------*/
+
+.line{
+  width: 100%;
+  padding: 25px;
+  background-color: #c10078;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.line img{
+  width: 50px;
+}
+
+.line p{
+  font-size: 20px;
+  color: #d9d9d9;
+  letter-spacing: 0.2em;
+}
+
+
+
+
+
+
+
+
+
+
+
+.reservation-form {
+    width: fit-content;
+    margin-top: 100px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 200px;
+}
+
+.form-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 40px;
+}
+
+.form-item > label {
+  width: 200px;
+  text-align: right;
+  margin-right: 15px;
+
+  font-optical-sizing: auto;
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  font-size: 15px;
+  line-height: 22px;
+
+}
+
+.contact .btn{
+  width: fit-content;
+  border: #043a05 solid 3px;
+  padding: 10px 20px;
+  transition-duration: 0.5s;
+  white-space: nowrap;
+  margin-left: 20px;
+  
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+  text-align: center;
+  font-size: 13px;
+}
+
+.contact .btn:hover{
+background-color: #043a05;
+}
+
+.form-item span{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+  text-align: center;
+  font-size: 13px;
+}
+
+
+.form-item input[type="text"],
+.form-item input[type="email"],
+.form-item input[type="tel"],
+.form-item input[type="date"],
+.form-item input[type="checkbox"],
+.form-item textarea {
+  width: 300px;
+  height: 50px;
+  padding-left: 20px;
+  padding-right: 20px;
+
+  color: #d9d9d9;
+  background-color: #043a05;
+  border-color: #d9d9d9;
+  border-radius: 15px;
+
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+  text-align: left;
+  font-size: 15px;
+}
+
+.checkbox-list textarea{
+  width: 300px;
+  height: 200px;
+  padding: 20px;
+  margin-top: 20px;
+
+  color: #d9d9d9;
+  background-color: #043a05;
+  border-color: #d9d9d9;
+  border-radius: 15px;
+
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+  text-align: left;
+  font-size: 12px;  
+}
+
+
+.postalcode input[type="text"]{
+  width: 180px;
+  height: 50px;
+  padding-left: 20px;
+  margin-bottom: 20px;
+
+  color: #d9d9d9;
+  background-color: #043a05;
+  border-color: #d9d9d9;
+  border-radius: 15px;
+
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+  text-align: left;
+  font-size: 15px;
+}
+
+.contact input::placeholder,
+.contact textarea::placeholder {
+  color: #d9d9d9;
+}
+
+.form-item input[type="date"]{
+    margin-top: 5px;
+    width: 250px;
+
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+  text-align: left;
+  font-size: 15px;
+}
+
+.checkbox-list input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    margin: 0 8px 0 0;
+
+    border: 1px solid #000;
+    border-radius: 50%;
+    background-color: #d9d9d9;
+
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+.checkbox-list input[type="radio"]:checked {
+    background-color: #c10078;
+    border: 4px solid #d9d9d9;
+    outline: 1px solid #043a05;
+}
+
+
+
+
+
+.checkbox-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  text-align: left;
+  font-size: 15px;
+}
+
+.checkbox-list label {
+    width: auto;
+    text-align: left;
+}
+
+.file-upload {
+  width: 300px;
+}
+
+.file-upload input[type="file"] {
+  width: 100%;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 13px;
+}
+
+.file-upload p {
+  font-size: 11px;
+  margin-top: 10px;
+}
+
+.notes{
+    width: fit-content;
+    margin:0 auto;
+    margin-top: 200px;
+}
+
+.notesmidashi img{
+  width: 80px;
+  height: 80px;
+}
+
+.notesmidashi{
+display: flex;
+gap: 20px;
+margin-bottom: 40px;
+}
+
+.notesmidashi-text{
+display: flex;
+gap: 20px;
+align-items: flex-end;
+}
+
+
+.notesmidashi-text > h8{
+  font-optical-sizing: auto;
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  font-size: 40px;
+}
+
+
+.notesmidashi-text > h9{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 22px;
+  padding-bottom: 15px;
+}
+
+.notes p{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  text-align: center;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+
+.notes ul{
+  width: fit-content;
+  margin: 0 auto;
+  list-style: none;
+
+}
+
+.notes li{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 13px;
+  line-height: 30px;
+
+  position: relative;
+  padding-left: 2em;
+}
+
+.notes ul li::before {
+  content: "●";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1em;
+  line-height: 1;
+}
+
+.contact .privacy{
+    display: flex;
+    width: fit-content;
+    margin:0 auto;
+    margin-top: 30px;
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  text-align: center;
+  font-size: 13px;
+  line-height: 20px;
+    
+}
+
+.reserve .privacy a{
+    color: #000000;
+}
+
+.reserve .privacy input[type="checkbox"] {
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    margin-right: 15px;
+    border: 3px solid #000;
+    background-color: #d9d9d9;
+}
+
+.reserve .privacy input[type="checkbox"]:checked {
+    background-color: #c10078;
+}
+
+button{
+    border: none;
+    background: none;
+}
+
+.submit{
+    margin-top: 100px;
+    margin-bottom: 100px;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contact .submit .btn{
+  width: fit-content;
+  border: #043a05 solid 3px;
+  padding: 15px 60px;
+  transition-duration: 0.5s;
+  white-space: nowrap;
+  margin-left: 20px;
+}
+
+.contact .submit .btn p{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+  text-align: center;
+  font-size: 20px;
+}
+
+.contact .submit .btn:hover{
+background-color: #c10078;
+}
+
+/*----------------------- 🔶🔶🔶PCプライバシーポリシー🔶🔶🔶 -----------------------*/
+
+
+.privacy section{
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.privacy h4{
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.privacy p{
+  color: #000000;
+  margin-bottom: 20px;
+  line-height: 28px;
+}
+
+.accordion_area {
+  margin: 0 auto;
+}
+
+.privacy section{
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+.privacy .accordion_one ol{
+  list-style-position: inside;
+  color: #000;
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 15px;
+  margin-top: 10px;
+  line-height: 40px;
+}
+
+.num-list {
+  list-style-type: decimal; /* 1, 2, 3（既定値） */
+}
+.num-list li::marker {
+  font-optical-sizing: auto;
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  font-size: 20px;
+  text-align: center;
+  color: #043a05;
+}
+
+
+/* ===== アコーディオン、一つ開けると他は閉じる ===== */
+.privacy .accordion_area {
+  width:60%;
+  margin: 0 auto;
+}
+
+.privacy .accordion_area > p{
+  padding: 0 50px;
+}
+
+.accordion_one .accordion_header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    background-color: #d9d9d9;
+    color: #000;
+    font: inherit;
+    font-size: 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+    transition: .2s;
+
+    border: none;
+    border-bottom: solid 2px #043a05;
+
+    padding: 23px 30px;
+    box-sizing: border-box;
+}
+
+.accordion_one .accordion_header:hover {
+  opacity: .8;
+}
+.accordion_one .accordion_header h4 {
+    margin: 0;
+    padding: 0 35px 0 0;
+    flex: 1;
+    text-align: left;
+    line-height: 1.5;
+}
+
+.accordion_one .accordion_header .i_box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 50%;
+    right: 5%;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #043a05;
+    box-sizing: border-box;
+    transform: translateY(-50%) rotate(45deg);
+    transition: .2s;
+}
+.accordion_one .accordion_header .i_box {
+    border: none;
+    transform: translateY(-50%);
+}
+
+.accordion_one .accordion_header .i_box .one_i {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-right: 3px solid #043a05;
+    border-bottom: 3px solid #043a05;
+    transform: rotate(45deg);
+    transition: .3s;
+}
+.accordion_one .accordion_header[aria-expanded="true"] .i_box .one_i::before {
+  content: none;
+}
+.accordion_one .accordion_header[aria-expanded="true"] .i_box .one_i::after {
+  transform: rotate(-45deg);
+}
+.accordion_one .accordion_inner {
+  display: none;
+  padding: 30px 30px;
+  border-top: 0;
+  box-sizing: border-box;
+}
+
+/* aria-expanded="true" の見出しの次は、はじめから開いておく */
+.accordion_one .accordion_header[aria-expanded="true"] + .accordion_inner {
+  display: block;
+}
+.accordion_one .accordion_inner .box_one {
+    height: auto;
+    min-height: 0;
+}
+.accordion_one .accordion_inner p.txt_a_ac {
+  margin: 0;
+}
+
+
+ 
+/* 動きを減らす設定のとき（jQuery の動きは <script> の $.fx.off で止める） */
+@media (prefers-reduced-motion: reduce) {
+  .accordion_one .accordion_header,
+  .accordion_one .i_box,
+  .accordion_one .one_i { transition: none; }
+}
+
+  
+
+@media(width<=800px) {
+/*----------------------- 🔷🔷🔷SP全体設定🔷🔷🔷 -----------------------*/
+
+#navArea,
+.cart-sp{
+  display: block;
+}
+
+body{
+    color: #000;
+}
+.noto-sans-jp {
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+}
+
+
+h1{
+  font-family: "Jost", sans-serif;
+  font-weight: 900;
+}
+
+h2{
+  font-size: 20px;
+}
+
+p{
+  font-weight: 500;
+  font-size: 13px;
+
+}
+
+.privacy h2,
+.contact h2,
+.works h2,
+.orderguide h2,
+.price h2,
+.access h2{
+  font-size: 25px;
+  margin-top: 100px;
+}
+.privacy h3,
+.contact h3,
+.works h3,
+.orderguide h3,
+.price h3,
+.access h3{
+  font-weight: 900;
+  font-size: 15px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+
+.top_mgb,
+.btm_mgb{
+  margin-bottom: 100px;
+}
+.top_mgb_2{
+  margin-bottom: 50px;
+}
+/*----------------------- 🔷🔷🔷SP固定チケット🔷🔷🔷 -----------------------*/
+
+.reserve-button-sp {
+  display: block;
+    position: fixed;
+    left: 0;
+    top: 75%;
+    z-index: 9999;
+    margin-left:20px;
+    filter: drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.5));
+    max-width:150px;
+  }
+
+.reserve-button {
+display: none;
+}
+
+/*----------------------- 🔷🔷🔷SPヘッダー🔷🔷🔷 -----------------------*/
+
+
+
+.inner > nav,
+.inner > .headersnsicon {
+    display: none;
+  }
+.hero{
+  padding-top: 90px;
+}
+
+.cart-icon-sp {
+  display: block;
+  position: absolute;
+  top: 50%;
+  right: 90px;
+  transform: translateY(-40%);
+  z-index: 5;
+}
+
+.cart-icon-sp img {
+  display: block;
+  width: 35px;
+  height: auto;
+}
+
+/* ヘッダーのロゴサイズ */
+  header h1 img {
+    width: 170px;
+    max-width: 170px;
+  }
+
+   .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 90px;
+  }
+
+  .site-header .inner {
+    position: relative;
+    justify-content: space-between;
+    height: 90px;
+    padding: 0 16px;
+}
+
+/* CONTACT */
+#navArea .navcontact {
+    padding: 0px 30px;
+    background-color: #c10078;
+    color: #d9d9d9;
+    transition: 0.3s;
+    width: fit-content;
+    margin: 0 auto;
+    margin-top: 20px;
+}
+
+/* SNS */
+.headersnsicon{
+width: fit-content;
+margin: 0 auto;
+}
+
+  /* メニューの箇条書きを消す */
+  #navArea nav ul {
+    display: block;
+    list-style: none;
+  }
+
+  #navArea nav li {
+    list-style: none;
+    letter-spacing: 0.1em;
+    color: #d9d9d9;
+  }
+
+/* ===== 右上にボタンがあるタイプ ===== */
+ 
+/* メニュー（右から出る） */
+#navArea nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 3;
+  width: 300px;
+  height: 100%;
+  padding: 96px 32px 32px;
+  background: #043a05;
+  transform: translateX(100%);
+  transition: transform .5s;
+}
+#navArea.open nav { transform: translateX(0); }
+#navArea nav a { display: flex; align-items: baseline; gap: 16px; padding: 16px 0; }
+#navArea nav a span { font-size: 15px; }
+ 
+/* うしろを暗くする */
+#mask {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  background: rgba(43, 42, 39, .5);
+  opacity: 0;
+  visibility: hidden;
+  transition: .5s;
+}
+#navArea.open #mask { opacity: 1; visibility: visible; }
+ 
+/* ボタン */
+/* ハンバーガーボタン */
+.toggle_btn {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+    z-index: 4;
+
+    width: 70px;
+    height: 70px;
+
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+
+    cursor: pointer;
+}
+
+/* 3本線 */
+.toggle_btn span {
+  position: absolute;
+  left: 17px;
+
+  width: 36px;
+  height: 3px;
+
+  border-radius: 2px;
+  background: #c10078;
+
+  transition: .5s;
+}
+
+/* 線の位置 */
+.toggle_btn span:nth-child(1) {
+  top: 20px;
+}
+
+.toggle_btn span:nth-child(2) {
+  top: 35px;
+}
+
+.toggle_btn span:nth-child(3) {
+  top: 50px;
+}
+ 
+/* 開いたら、くるっと回って × に */
+#navArea.open .toggle_btn span:nth-child(1) { transform: translateY(15px) rotate(-315deg); }
+#navArea.open .toggle_btn span:nth-child(2) { opacity: 0; }
+#navArea.open .toggle_btn span:nth-child(3) { transform: translateY(-15px) rotate(315deg); }
+ 
+@media (max-width: 600px) {
+  #navArea nav { width: 240px; padding: 88px 24px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #navArea * { transition: none !important; }
+}
+
+
+/*----------------------- 🔷🔷🔷SPフッター🔷🔷🔷 -----------------------*/
+/* SPラインナップ：高さ固定を解除 */
+.lineup main,
+.lineup .wrapper {
+    height: auto;
+}
+footer{
+  padding-top: 60px;
+  margin-top: 50px;
+}
+
+footer >nav{
+  width: 90%;
+  margin: 0 auto;
+}
+
+
+footer nav ul{
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  row-gap: 40px;
+  text-align: center;
+
+  padding: 0;
+  margin: 0;
+}
+
+footer nav ul li:last-child {
+    grid-column: 1 / -1;
+  }
+
+.footerlist{
+    justify-content: center;
+    text-align: center;
+}
+
+.footerlink a {
+    display: inline-block;
+    border-bottom: 2px solid #043a05;
+    padding: 0 15px 6px;
+    padding-bottom: 6px;
+}
+
+
+.footerjp{
+    font-size: 12px;
+      opacity: 1;
+  visibility: visible;
+}
+
+.footerlogo{
+    margin-top: 70px;
+}
+
+.copyright{
+  margin-top: 50px;
+  margin-bottom: 50px;
+}
+
+
+footer nav a::after {
+display: none;
+}
+
+
+ /* -----------------------🔷🔷🔷SPTOPページ🔷🔷🔷 -----------------------*/
+
+.top .herobg,
+.top .about,
+.top .menu{
+  display: none;
+}
+
+.herobgsp,
+.aboutsp,
+.menusp,
+.sp-store-slider{
+  display: block;
+}
+
+.top .hero img{
+  width: 100%;
+}
+
+.top .about{
+  width: 100%;
+}
+
+.top h2{ 
+  font-size: 55px;
+  color: #043a05;
+}
+
+
+/* 文字横流し */
+.marquee {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-loop 10s linear infinite;
+}
+
+.marquee__item {
+  padding-right: 2rem; /* テキスト同士の隙間 */
+}
+
+@keyframes marquee-loop {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* 視覚効果を減らす設定への配慮 */
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+  }
+}
+
+
+.top .abouttext{
+  width: 70%;
+  margin: 10px auto;
+}
+
+.top .aboutsp p{ 
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 900;
+  font-style: normal;
+  font-size: 12px;
+  text-align: left;
+  line-height: 25px;
+}
+
+.top .menusp{
+  width: 85%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0 auto;
+  justify-content: center;
+  margin-top: 100px;
+}
+
+.top .ueinner{
+  width: 50%;
+}
+
+.top .sita{
+  width: 100%;
+}
+
+.top .ueinner,
+.top .sita{
+  height: 180px;
+}
+
+.top .ue{
+  display: flex;
+  gap: 20px;
+}
+
+
+/* カード共通 */
+.top .ueinner,
+.top .sita {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 30px;
+  padding: 20px;
+  padding-left: 20px;
+}
+
+.top .ueinner h3,
+.top .sita h3{
+  font-optical-sizing: auto;
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0em;
+  font-size: 25px;
+  text-align: left;
+}
+
+.top h4{
+  margin-top: 100px;
+
+  font-size: 25px;
+}
+
+
+.top .btn{
+  padding: 15px 40px;
+  margin: 20px auto;
+}
+
+.top .onlinestore h5{
+  font-size: 15px;
+}
+
+.top .onlinestore {
+  padding: 5%;
+}
+
+/* 動きを減らす設定のとき（slick がつける動きも止める） */
+@media (prefers-reduced-motion: reduce) {
+  .slick-track, .slick-list { transition: none !important; }
+}
+
+/* ===== ONLINE STORE スライダー ===== */
+/* スマホ版スライダー：PCでは非表示 */
+.sp-store-slider {
+  display: none;
+}
+
+
+  /* PC版スライダーを非表示 */
+  .top .sliderArea {
+    display: none;
+  }
+
+  /* スマホ版スライダーを表示 */
+  .top .sp-store-slider {
+    display: block;
+    width: 100%;
+    margin: 40px auto;
+  }
+
+  /* メイン画像 */
+  .sp-main-slider {
+    width: 80%;
+    margin: 0 auto;
+    margin-bottom: 30px;
+  }
+
+  .sp-main-slider li {
+    aspect-ratio: 1 / 1;
+  }
+
+  .sp-main-slider img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* サムネイル */
+.sp-thumb-slider {
+  padding: 0 28px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sp-thumb-slider li {
+  padding: 0 4px;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+  .sp-thumb-slider img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+  }
+
+  /* 左右の矢印 */
+.sp-thumb-slider .slick-prev,
+.sp-thumb-slider .slick-next {
+  width: 20px;
+  height: 100%;
+  background-color: #c10078;
+  z-index: 2;
+}
+
+.sp-thumb-slider .slick-prev {
+  left: 0;
+}
+
+.sp-thumb-slider .slick-next {
+  right: 0;
+}
+
+.sp-thumb-slider .slick-prev::before {
+  content: "◀";
+  color: #d9d9d9;
+  opacity: 1;
+  font-size: 14px;
+}
+
+.sp-thumb-slider .slick-next::before {
+  content: "▶";
+  color: #d9d9d9;
+  opacity: 1;
+  font-size: 14px;
+}
+
+.top .access{
+  margin-bottom: 0px;
+}
+
+.top .accessinner{
+flex-direction: column;
+}
+
+.top .accessinner .info {
+  padding-top: 40px;
+  margin: 0 auto;
+  margin: 0;
+}
+
+
+/* Googleマップ */
+.top .map-container {
+  width: 85%;
+  aspect-ratio: 1.4 / 1;
+  margin-top: 40px;
+  overflow: hidden;
+
+}
+.top .info img{
+  display: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*----------------------- 🔷🔷🔷🔷SP料金案内🔷🔷🔷 -----------------------*/
+
+.price section{
+  width: 100%;
+
+}
+
+
+.price .pricedetail{
+  width: 80%;
+}
+
+.price .pricedetail-hyou{
+  width: 100%;
+  padding: 0;
+}
+
+.price .bodytext{
+ padding: 0;
+}
+
+.price .pricedetail-example{
+  width: fit-content;
+  margin: 0 auto;
+  margin-top: 15px;
+  padding: 0 10px;
+}
+
+.price .sikumi-text{
+  width: 60%;
+  margin-top: 70px;
+}
+
+.price .sikumi{
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 40px;
+}
+
+.price .sikumi-inner{
+  border: #043a05 3px solid;
+  border-radius: 40px;
+  width: 100%;
+
+  padding: 20px;
+  margin: 0 auto;
+
+}
+
+
+
+.price .pricedetail{
+  margin-top: 50px;
+}
+
+.price .pricedetail-midasi{
+  margin-top: 60px;
+}
+
+.price .pricedetail-inner{
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.price .pricedetail-inner2{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  align-items: end;
+  gap: 20px;
+  margin-top: 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.price .pricedetail-inner2 > :nth-child(n+4) {
+  width: 80%;
+  justify-self: center;
+}
+
+.price .pricedetail-inner2 img{
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 表 */
+
+.price-table {
+  margin-top: 20px;
+}
+
+/* セル共通 */
+.price-table th,
+.price-table td {
+  padding: 15px 15px;
+}
+
+/* 左側 */
+.price-table th {
+  font-size: 18px;
+}
+
+/* 右側 */
+.price-table td {
+  font-size: 21px;
+}
+
+/* テキスト */
+
+.price h4{
+  text-align: center;
+  background-color: #c10078;
+
+  padding: 5px 20px;
+  margin-bottom: 10px;
+
+  text-decoration: none;
+}
+
+.price p{
+  font-size: 12px;
+}
+
+.price .body p{
+  white-space: nowrap;
+}
+
+.price .sikumi-midasi h1{
+  font-size: 28px;
+}
+
+.price .sikumi-midasi h2{
+  font-size: 25px;
+}
+
+.price .sikumi-inner h3{
+  font-size: 18px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.price .pricedetail-example > p{
+  font-weight: 900;
+  font-size: 18px;
+}
+
+.price .pricedetail-midasi h1{
+  font-size: 25px;
+}
+
+.price .pricedetail-midasi h2{
+  font-size: 22px;
+}
+
+.price .pricedetail-midasi h3{
+  font-size: 15px;
+}
+
+.price .sikumi-inner p,
+.price .small{
+  font-size: 12px;
+}
+
+
+.price .large{
+  font-size: 28px;
+}
+
+
+
+/* 例 */
+
+.pricedetail-example img{
+  margin-bottom: 15px;
+}
+
+/* GET A QUOTE */
+.getaquote{
+  width: 90%;
+  padding-top: 100px;
+
+}
+
+.getaquote-midasi{
+  gap: 10px;
+
+}
+
+.quote-arrows {
+  gap: 5px;
+}
+
+.quote-arrows span {
+  width: 18px;
+  height: 24px;
+}
+
+.getaquote-midasi h7{
+  letter-spacing: 0.05em;
+  font-size: 30px;
+  white-space: nowrap;
+
+}
+
+
+
+/*----------------------- 🔷🔷🔷SPご注文方法🔷🔷🔷 -----------------------*/
+.orderdetails-img{
+  display: none;
+}
+
+
+
+.orderguide section{
+  width: 100%;
+  margin-top: 0px; 
+  margin-bottom: 80px;
+}
+
+.orderdetails,
+.orderguide-title{
+  margin: 0px;
+}
+
+
+.orderguide-title{
+  background-color: #043a05;
+  color: #d9d9d9;
+  margin-bottom: 50px;
+  width: 100%;
+}
+
+.titlejp{
+  border-bottom: 0;
+  flex: none;
+  padding-right: 0;
+}
+
+
+/* オーダーフロー */
+
+.orderflowall{
+padding-top: 0px;
+}
+
+.orderflow{
+  flex-direction: column;
+}
+
+.orderflow-card{
+  width: 70%;
+  margin: 0 auto;
+  display: flex;
+  gap: 10px;
+}
+
+.orderflow-card img{
+  width: 30%;
+  height: 20%;
+}
+
+
+.orderflow-arrows{
+  width: 30px;
+  height: 27px;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  margin: 15px auto;
+}
+
+
+
+
+
+
+/* ORDER DETAILS 全体 */
+.orderdetals-soto {
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0 20px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  justify-content: space-between;
+  column-gap: 30px;
+  row-gap: 35px;
+  margin: 30px auto 0;
+  align-items: start;
+}
+
+/* 左右のグループを解除 */
+.orderdetals-naka {
+  display: contents;
+}
+
+/* 中央の縦線を非表示 */
+.orderdetals-icon-line {
+  display: none;
+}
+
+/* 各項目の配置 */
+.orderdetals-naka.left .order-item:nth-child(1) {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.orderdetals-naka.left .order-item:nth-child(2) {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.orderdetals-naka.left .order-item:nth-child(3) {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.orderdetals-naka.right .order-item:nth-child(1) {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.orderdetals-naka.right .order-item:nth-child(2) {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.orderdetals-naka.right .order-item:nth-child(3) {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+/* 各項目 */
+.order-item {
+  grid-template-columns: 60px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 8px;
+  row-gap: 8px;
+
+  width: fit-content;
+}
+
+/* アイコン */
+.orderguide .order-icon {
+  width: 60px;
+  height: 60px;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+/* 英語見出し */
+.orderguide .order-item h3 {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 18px;
+}
+
+/* 日本語説明 */
+.orderguide .order-item p {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  font-size: 13px;
+  white-space: normal;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+
+}
+
+/* デザインデータ */
+
+.orderguide .datasoto{
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0px;
+}
+
+.data-inner{
+  width:100%;
+}
+
+.data-title{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.orderflow-arrows-green{
+  width: 27px;
+  height: 25px;
+  background-color: #c10078;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.data-inner .btn{
+  border: #c10078 solid 3px;
+}
+
+
+
+/* テキスト */
+
+
+.orderguide-title h4{
+  font-size: 30px;
+  line-height: 250%;
+  color: #d9d9d9;
+  padding-left: 20px;
+}
+
+.titlejp p{
+  font-weight: 400;
+  font-size: 12px;
+  color: #d9d9d9;
+}
+
+/* 日本語説明 */
+.orderguide .order-item p {
+  white-space: normal;
+  overflow-wrap: break-word;
+  margin-left: 10px;
+  font-weight: 700;
+}
+
+.orderguide .order-item .small {
+  font-size: 10px;  
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+
+
+/*----------------------- 🔷🔷🔷SP制作実績🔷🔷🔷 -----------------------*/
+
+.works-grid {
+  display: grid;
+  justify-content: space-between;
+  grid-template-columns: 30% 30% 30%;
+  gap: 20px;
+  margin: 0 auto;
+  margin-top: 20px;
+}
+
+/* カテゴリーメニュー */
+.works-category {
+  width: 90%;
+  padding-top: 20px;
+  margin-bottom: 20px;
+}
+
+
+/*----------------------- 🔷🔷🔷SP店舗案内🔷🔷🔷 -----------------------*/
+
+.access section{
+  width: 80%;
+  margin: 0 auto;
+}
+.access-info{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 50px;
+  gap: 20px;
+}
+
+.access-info > img{
+  width: 100%;
+}
+
+.infonaka{
+  width: 90%;
+}
+
+.infonaka > img{
+  width: 200px;
+  padding: 20px 0;
+}
+
+.access-sns{
+  gap: 15px;
+  padding: 20px 10px;
+}
+
+.access-sns img{
+  width: 30px;
+}
+
+.shop-hours {
+  padding: 20px 10px;
+}
+
+
+
+.hours-row h3,
+.hours-row p {
+  margin: 0;
+}
+
+.access .michi {
+  grid-template-columns: 90px 1fr;
+  padding-right: 20px;
+}
+
+.access .michi img {
+  transform: scale(0.2);
+
+}
+
+/* マップ */
+
+.access .map-container {
+	position: relative;
+	height: 200px;
+  margin-top: 40px;
+  margin-bottom: 10px;
+}
+
+.access .map-container iframe {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+}
+
+
+
+/*  テキスト */
+
+.infonaka > p{
+  padding-left: 10px;
+}
+
+.hours-row h3{
+  font-weight: 400;
+}
+
+.accessnaka h5{
+  margin-bottom: 0;
+}
+
+/*----------------------- 🔷🔷🔷SPプライバシーポリシー🔷🔷🔷 -----------------------*/
+
+.privacy .accordion_one ol{
+  font-size: 13px;
+  margin-top: 20px;
+  line-height: 28px;
+}
+
+.num-list {
+  list-style-type: decimal; /* 1, 2, 3（既定値） */
+}
+
+
+/* ===== アコーディオン、一つ開けると他は閉じる ===== */
+.privacy .accordion_area {
+  width:85%;
+  margin-top: 50px;
+}
+
+.privacy .accordion_area > p{
+  padding: 0 20px;
+}
+
+.accordion_one .accordion_header {
+    font-size: 15px;
+}
+
+ 
+/* 動きを減らす設定のとき（jQuery の動きは <script> の $.fx.off で止める） */
+@media (prefers-reduced-motion: reduce) {
+  .accordion_one .accordion_header,
+  .accordion_one .i_box,
+  .accordion_one .one_i { transition: none; }
+}
+
+
+/*----------------------- 🔷🔷🔷SPコンタクト🔷🔷🔷 -----------------------*/
+
+.reservation-form {
+    width: 100%;
+}
+
+.form-item > label {
+  font-size: 13px;
+}
+
+.contact .btn{
+  font-size: 12px;
+}
+
+.form-item span{
+  font-size: 10px;
+}
+
+
+.form-item input[type="text"],
+.form-item input[type="email"],
+.form-item input[type="tel"],
+.form-item input[type="date"],
+.form-item input[type="checkbox"],
+.form-item textarea {
+  max-width: 180px;
+}
+
+
+.postalcode input[type="text"]{
+  width: 100px;
+}
+
+.line p{
+  font-size: 15px;
+  letter-spacing: 0.1em;
+}
+
+.line img{
+  height: 28px;
+  width: auto;
+}
+
+.privacy a{
+  border-bottom: #000 solid 1px;
+}
+
+/* --------NOTES-------- */
+
+.notes{
+  width: 80%;
+  margin-top: 100px;
+}
+
+.notesmidashi img{
+  width: 60px;
+  height: 60px;
+}
+
+.notesmidashi{
+gap: 10px;
+margin-bottom: 20px;
+}
+
+.notesmidashi-text{
+gap: 5px;
+}
+
+
+.notesmidashi-text > h8{
+  font-size: 30px;
+}
+
+
+.notesmidashi-text > h9{
+  font-size: 15px;
+}
+
+.notes p{
+  font-size: 11px;
+}
+
+.notes ul{
+  width: 80%;
+}
+
+.notes li{
+  font-size: 11px;
+  line-height: 20px;
+  margin-bottom: 10px;
+}
+
+.notes h9{
+  font-size: 12px;
+}
+
+
+
+}
+
+

@@ -1,0 +1,117 @@
+/* OM HAUS motion layer v2 (2026-12-15)
+   既存のstyle.cssは変更せず、派手な動きに必要な分だけここに足す */
+
+.hero {
+  overflow: hidden;
+  position: relative;
+}
+
+.herobg img,
+.herobgsp img {
+  will-change: transform;
+  transform-origin: center center;
+}
+
+/* JSが差し込むイントロ幕 */
+.motion-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #043a05;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.motion-intro__inner {
+  text-align: center;
+  width: min(80vw, 560px);
+}
+
+.motion-intro__logo img {
+  width: min(70vw, 420px);
+  height: auto;
+  will-change: transform, opacity;
+}
+
+.motion-intro__bar {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.25);
+  margin-top: 24px;
+  overflow: hidden;
+}
+
+.motion-intro__bar-fill {
+  height: 100%;
+  background: #c10078;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.motion-intro__percent {
+  color: #fff;
+  font-family: "Boldonse", sans-serif;
+  font-size: clamp(20px, 4vw, 40px);
+  margin-top: 16px;
+  text-align: right;
+}
+
+/* JSがヒーローに重ねる巨大タイトル */
+.motion-hero-title {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  color: #fff;
+  font-family: "Boldonse", sans-serif;
+  font-size: clamp(40px, 11vw, 160px);
+  line-height: 0.95;
+  text-align: center;
+  white-space: nowrap;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+/* JSが差し込む傾いたマーキー帯 */
+.motion-marquee {
+  overflow: hidden;
+  background: #c10078;
+  transform: rotate(-2deg) scale(1.05);
+  margin: 40px 0;
+}
+
+.motion-marquee__track {
+  display: flex;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.motion-marquee__item {
+  color: #fff;
+  font-family: "Boldonse", sans-serif;
+  font-size: clamp(28px, 6vw, 72px);
+  padding: 12px 24px;
+}
+
+.copy h2 {
+  overflow: hidden;
+}
+
+.menu-img {
+  will-change: transform, clip-path;
+}
+
+.onlinestore h4,
+.access h4 {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-intro,
+  .motion-hero-title,
+  .motion-marquee {
+    display: none !important;
+  }
+}
